@@ -1,4 +1,6 @@
+import 'package:exam_app/features/auth/domain/request_params_class/sign_in_request.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
+
 
 sealed class AuthEvent {}
 
@@ -8,7 +10,6 @@ class SignUpEvent extends AuthEvent {
 }
 
 class SignInEvent extends AuthEvent {
-  final String email;
-  final String password;
-  SignInEvent(this.email, this.password);
+  final SignInRequest userData;
+  SignInEvent(this.userData);
 }

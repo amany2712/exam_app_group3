@@ -14,8 +14,15 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
+import '../../features/auth/api/api_client/api_client.dart' as _i658;
+import '../../features/auth/api/data_sources/auth_remote_data_source_impl.dart'
+    as _i405;
+import '../../features/auth/data/data_sources/remote/auth_remote_data_source.dart'
+    as _i432;
+import '../../features/auth/data/repo/auth_repo_impl.dart' as _i984;
 import '../../features/auth/domain/repo/auth_repo.dart' as _i170;
-import '../../features/auth/domain/usecases/auth_usecase.dart' as _i436;
+import '../../features/auth/domain/usecases/sign_in_usecase.dart' as _i259;
+import '../../features/auth/domain/usecases/sign_up_usecase.dart' as _i860;
 import '../../features/auth/presentation/cubit/auth_view_model.dart' as _i745;
 import '../dio/dio_module.dart' as _i977;
 
@@ -27,12 +34,27 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
-    gh.factory<_i361.Dio>(() => dioModule.dio);
-    gh.lazySingleton<_i436.AuthUseCase>(
-      () => _i436.AuthUseCase(gh<_i170.AuthRepo>()),
+    gh.lazySingleton<_i361.Dio>(() => dioModule.dio);
+    gh.lazySingleton<_i658.AuthApiClient>(
+      () => _i658.AuthApiClient(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i432.AuthRemoteDataSource>(
+      () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
+    );
+    gh.lazySingleton<_i170.AuthRepo>(
+      () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i259.SignInUseCase>(
+      () => _i259.SignInUseCase(gh<_i170.AuthRepo>()),
+    );
+    gh.lazySingleton<_i860.SignUpUseCase>(
+      () => _i860.SignUpUseCase(gh<_i170.AuthRepo>()),
     );
     gh.factory<_i745.AuthViewModel>(
-      () => _i745.AuthViewModel(gh<_i436.AuthUseCase>()),
+      () => _i745.AuthViewModel(
+        gh<_i860.SignUpUseCase>(),
+        gh<_i259.SignInUseCase>(),
+      ),
     );
     return this;
   }

@@ -1,46 +1,83 @@
 import 'package:exam_app/config/base_response/base_response.dart';
 import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/features/auth/domain/entities/auth_entity.dart';
-import 'package:exam_app/features/auth/domain/usecases/auth_usecase.dart';
+import 'package:exam_app/features/auth/domain/request_params_class/sign_in_request.dart';
+import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
+import 'package:exam_app/features/auth/domain/usecases/sign_in_usecase.dart';
+import 'package:exam_app/features/auth/domain/usecases/sign_up_usecase.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-//???
+
 @injectable
 class AuthViewModel extends Cubit<AuthState> {
-  final AuthUseCase _authUseCase;
-  AuthViewModel(this._authUseCase) : super(AuthState());
+  final SignUpUseCase _signUpUseCase;
+  final SignInUseCase _signInUseCase;
+  AuthViewModel(this._signUpUseCase, this._signInUseCase) : super(AuthState());
 
-  void doEvent(AuthEvent event) {
-    switch (event) {
+  void doEvent(AuthEvent authEvent){
+    switch(authEvent){
       case SignUpEvent():
-        _handle(() => _authUseCase.signUpCall(event.userData));
+        _getSignUpResponse(authEvent.userData);
       case SignInEvent():
-        _handle(() => _authUseCase.signInCall(event.email, event.password));
+        _getSignInResponse(authEvent.userData);
     }
   }
 
-  Future<void> _handle(Future<BaseResponse<AuthEntity>> Function() call) async {
-    _emit(isLoading: true);
-    final result = await call();
-    switch (result) {
+
+  Future<void> _getSignUpResponse(SignUpRequest userData) async {
+    emit(state.copyWith(authState: state.authState.copyWith(isLoading: true)));
+
+    BaseResponse<AuthEntity> apiResult = await _signUpUseCase.signUpCall(userData);
+
+    switch (apiResult) {
       case SuccessBaseResponse<AuthEntity>():
-        _emit(isLoading: false, data: result.data);
+        emit(
+          state.copyWith(
+              authState: state.authState.copyWith(
+                isLoading: false,
+                data: apiResult.data,
+              )),
+        );
+
       case ErrorBaseResponse<AuthEntity>():
-        _emit(isLoading: false, errMsg: result.errMessage);
+        emit(
+          state.copyWith(
+              authState: state.authState.copyWith(
+                isLoading: false,
+                errMsg: apiResult.errMessage
+              )),
+        );
     }
   }
 
-  void _emit({required bool isLoading, String? errMsg, AuthEntity? data}) {
-    emit(state.copyWith(
-      authState: BaseState<AuthEntity>(
-        isLoading: isLoading,
-        errMsg: errMsg,
-        data: data,
-      ),
-    ));
+  Future<void> _getSignInResponse(SignInRequest userData) async {
+    emit(state.copyWith(authState: state.authState.copyWith(isLoading: true)));
+
+    BaseResponse<AuthEntity> apiResult = await _signInUseCase.signInCall(userData);
+
+    switch (apiResult) {
+      case SuccessBaseResponse<AuthEntity>():
+        emit(
+          state.copyWith(
+              authState: state.authState.copyWith(
+                isLoading: false,
+                data: apiResult.data,
+              )),
+        );
+
+      case ErrorBaseResponse<AuthEntity>():
+        emit(
+          state.copyWith(
+              authState: state.authState.copyWith(
+                isLoading: false,
+                errMsg: apiResult.errMessage
+              )),
+        );
+    }
   }
+
+
+
 }
-
-

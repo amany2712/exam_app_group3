@@ -1,5 +1,7 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/theme/app_theme.dart';
+import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
+import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:flutter/material.dart';
 
 void main (){
@@ -15,11 +17,7 @@ class ExamApp extends StatelessWidget {
     return MaterialApp(
       title: 'Exam App',
       theme: AppTheme.lightTheme,
-      home: const Scaffold(
-        body: Center(
-          child: Text('Hello, World!'),
-        ),
-      ),
+      home: SignInView()
     );
   }
 }
