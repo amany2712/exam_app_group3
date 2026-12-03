@@ -11,9 +11,13 @@ import 'package:exam_app/features/auth/presentation/widgets/custom_text_field.da
 import 'package:exam_app/features/auth/presentation/widgets/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class SignUpView extends StatelessWidget {
-  const SignUpView({super.key});
+  static const routePath = "/sign_up";
+  static const routeName = "sign_up";
+
+  const   SignUpView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -98,13 +102,24 @@ class _SignUpBodyState extends State<_SignUpBody> {
       previous.authState != current.authState,
       listener: (context, state) {
         final s = state.authState;
-        if (s.errMsg != null) {
+        if (s.isLoading) {
           ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(s.errMsg!)));
-        } else if (!s.isLoading && s.data != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Account created successfully')));
-          // TODO: navigate to home / login screen
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(content: Text(AppStrings.creatingAccountInTheBackground)),
+            );
+        } else if (s.errMsg != null) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(s.errMsg!)));
+        } else if (s.data != null) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(content: Text(AppStrings.accountCreatedSuccessfully)),
+            );
+          // Sign up does not create a session: send the user to Login.
+          context.go(SignInView.routePath);
         }
       },
       child: Scaffold(
@@ -113,9 +128,11 @@ class _SignUpBodyState extends State<_SignUpBody> {
           centerTitle: false,
           leading: IconButton(
             icon: const Icon(Icons.chevron_left),
-            onPressed: () => Navigator.maybePop(context),
+            onPressed: () {
+              if (context.canPop()) context.pop();
+            },
           ),
-          title: const Text('Sign up', style: TextStyle(fontSize: 16)),
+          title: const Text(AppStrings.signUpButton, style: TextStyle(fontSize: 16)),
         ),
         body: SafeArea(
           child: SingleChildScrollView(
@@ -150,7 +167,7 @@ class _SignUpBodyState extends State<_SignUpBody> {
                       Expanded(
                         child: CustomTextField(
                           label: AppStrings.lastNameLabel,
-                          hint: AppStrings.lastNameLabel,
+                          hint: AppStrings.lastNameHint,
                           controller: _lastName,
                           validator: Validators.name,
                         ),
@@ -181,7 +198,7 @@ class _SignUpBodyState extends State<_SignUpBody> {
                       hGap,
                       Expanded(
                         child: CustomTextField(
-                          label: AppStrings.passwordLabel,
+                          label: AppStrings.confirmNewPasswordLabel,
                           hint: AppStrings.confirmPasswordHint,
                           controller: _confirmPassword,
                           isPassword: true,
@@ -222,10 +239,7 @@ class _SignUpBodyState extends State<_SignUpBody> {
                   AuthFooter(
                     message: AppStrings.alreadyHaveAnAccount,
                     actionText: AppStrings.loginButton,
-                    onPressed: () {
-                     // Navigator.pushNamed(context, );
-                      //go router
-                    },
+                    onPressed: () => context.go(SignInView.routePath),
                   ),
                 ],
               ),

@@ -14,6 +14,7 @@ class AppStrings {
   static const String resetPasswordDescription = 'Password must not be empty and must contain 6 characters with upper case letter and one number at least ';
 
   static const String forgetPasswordButton = 'Continue';
+  static const String forgetPassword = 'Forget password?';
   static const String emailHint = 'Enter you email';
   static const String emailLabel = 'Email';
   static const String emailError = 'This Email is not valid';
@@ -43,9 +44,24 @@ class AppStrings {
 
   static const String passwordLabel = 'Password';
   static const String loginButton = 'Login';
+  static const String logout= 'Logout';
   static const String signUpButton = 'Sign Up';
   static const String signUpTitle = 'Sign up';
   static const String alreadyHaveAnAccount = 'Already have an account?';
+
+
+  static const String accountCreatedSuccessfully = 'Account created successfully';
+  static const String unExpectedServerResponse = 'Un Expected Server Response';
+  static const String passwordIsRequired = 'Password is required';
+  static const String loggingInTheBackground = 'Logging in the background...';
+  static const String pleaseCheckYourData = 'Please check your data and log in again!';
+  static const String loggedInSuccessfully = 'Logged in successfully!';
+  static const String doNotHaveAccount = "Don't have an account?";
+  static const String creatingAccountInTheBackground = 'Creating account in the background...';
+  static const String rememberMe = 'Remember me';
+
+
+
 
 
 }

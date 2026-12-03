@@ -45,7 +45,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       decoration: InputDecoration(
         labelText: widget.label,
         hintText: widget.hint,
-        floatingLabelBehavior: FloatingLabelBehavior.auto,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
         errorStyle: const TextStyle(fontSize: 11),
         // Keep the message from stretching a field inside a Row
         errorMaxLines: 2,
