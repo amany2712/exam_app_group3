@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
@@ -19,7 +20,7 @@ class HomeView extends StatelessWidget {
         backgroundColor: AppColors.primaryColor,
         automaticallyImplyLeading: false,
         title: const Text(
-          'Home',
+          AppStrings.home,
           style: TextStyle(color: Colors.white, fontSize: 18),
         ),
         actions: [
@@ -29,7 +30,7 @@ class HomeView extends StatelessWidget {
             onPressed: () async {
               // Forget the session (memory + saved token), then back to Login.
               await getIt<TokenStorage>().clear();
-              if (context.mounted) context.go(SignInView.routePath);
+              if (context.mounted) context.go(AppRoutes.signIn);
             },
           ),
         ],

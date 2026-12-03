@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
@@ -14,8 +15,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SignUpView extends StatelessWidget {
-  static const routePath = "/sign_up";
-  static const routeName = "sign_up";
+  // static const routePath = "/sign_up";
+  // static const routeName = "sign_up";
 
   const   SignUpView({super.key});
 
@@ -119,7 +120,7 @@ class _SignUpBodyState extends State<_SignUpBody> {
               const SnackBar(content: Text(AppStrings.accountCreatedSuccessfully)),
             );
           // Sign up does not create a session: send the user to Login.
-          context.go(SignInView.routePath);
+          context.go(AppRoutes.signIn);
         }
       },
       child: Scaffold(
@@ -239,7 +240,7 @@ class _SignUpBodyState extends State<_SignUpBody> {
                   AuthFooter(
                     message: AppStrings.alreadyHaveAnAccount,
                     actionText: AppStrings.loginButton,
-                    onPressed: () => context.go(SignInView.routePath),
+                    onPressed: () => context.go(AppRoutes.signIn),
                   ),
                 ],
               ),

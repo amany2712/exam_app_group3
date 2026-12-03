@@ -59,6 +59,7 @@ class AppStrings {
   static const String doNotHaveAccount = "Don't have an account?";
   static const String creatingAccountInTheBackground = 'Creating account in the background...';
   static const String rememberMe = 'Remember me';
+  static const String home = 'Home';
 
 
 

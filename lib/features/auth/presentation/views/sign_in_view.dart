@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/sign_in_request.dart';
@@ -16,8 +17,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SignInView extends StatelessWidget {
-  static const routePath = "/sign_in";
-  static const routeName = "sign_in";
+
   const SignInView({super.key});
 
   @override
@@ -202,7 +202,7 @@ class _SignInBodyState extends State<_SignInBody> {
                     AuthFooter(
                       message: AppStrings.doNotHaveAccount,
                       actionText: AppStrings.doNotHaveAccount,
-                      onPressed: () => context.push(SignUpView.routePath),
+                      onPressed: () => context.push(AppRoutes.signUp),
                     ),
                   ],
                 ),
