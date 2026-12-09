@@ -10,7 +10,7 @@ class VErifyResetCodeUsecase {
   VErifyResetCodeUsecase(this.authRepo);
 Future<BaseResponse<VerifyResetCodeEntity>> verifyResetCodeCall(
   VerifyResetCodeRequest request,
-) {
-  return authRepo.verifyResetCode(request: request);
+) async {
+  return await authRepo.verifyResetCode(request: request);
 }
 }

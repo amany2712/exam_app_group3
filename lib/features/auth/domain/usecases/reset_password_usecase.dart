@@ -10,7 +10,7 @@ class ResetPasswordUsecase {
   ResetPasswordUsecase(this.authRepo);
 Future<BaseResponse<ResetPasswordEntity>> resetPasswordCall(
   ResetPasswordRequest request,
-) {
-  return authRepo.resetPassword(request: request);
+) async {
+  return await authRepo.resetPassword(request: request);
 }
 }

@@ -10,7 +10,7 @@ class ForgetPasswordUsecase {
   ForgetPasswordUsecase(this.authRepo);
   Future<BaseResponse<ForgetPasswordEntity>> forgetPasswordCall(
   ForgetPasswordRequest request,
-) {
-  return authRepo.forgotPassword(request: request);
+) async {
+  return await authRepo.forgotPassword(request: request);
 }
 }
