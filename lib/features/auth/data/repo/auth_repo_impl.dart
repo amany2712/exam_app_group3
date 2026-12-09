@@ -1,0 +1,43 @@
+import 'package:exam_app/config/base_response/base_response.dart';
+import 'package:exam_app/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
+import 'package:exam_app/features/auth/data/models/auth_api_response.dart';
+import 'package:exam_app/features/auth/domain/entities/auth_entity.dart';
+import 'package:exam_app/features/auth/domain/repo/auth_repo.dart';
+import 'package:exam_app/features/auth/domain/request_params_class/sign_in_request.dart';
+import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
+import 'package:injectable/injectable.dart';
+
+@LazySingleton(as: AuthRepo)
+class AuthRepoImpl implements AuthRepo {
+  final AuthRemoteDataSource _authRemoteDataSource;
+
+  AuthRepoImpl(this._authRemoteDataSource);
+
+  @override
+  Future<BaseResponse<AuthEntity>> signUp({
+    required SignUpRequest userData,
+  }) async {
+    final response = await _authRemoteDataSource.signUp(userData);
+
+    switch (response) {
+      case SuccessBaseResponse<AuthApiResponse>():
+        return SuccessBaseResponse<AuthEntity>(data: response.data.toEntity());
+      case ErrorBaseResponse<AuthApiResponse>():
+        return ErrorBaseResponse.fromErrorMsg(response.errMessage);
+    }
+  }
+
+  @override
+  Future<BaseResponse<AuthEntity>> signIn({
+    required SignInRequest userData,
+  }) async {
+    final response = await _authRemoteDataSource.signIn(userData);
+
+    switch (response) {
+      case SuccessBaseResponse<AuthApiResponse>():
+        return SuccessBaseResponse<AuthEntity>(data: response.data.toEntity());
+      case ErrorBaseResponse<AuthApiResponse>():
+        return ErrorBaseResponse.fromErrorMsg(response.errMessage);
+    }
+  }
+}
