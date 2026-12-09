@@ -1,6 +1,9 @@
 import 'package:exam_app/config/base_response/base_response.dart';
 import 'package:exam_app/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
 import 'package:exam_app/features/auth/data/models/auth_api_response.dart';
+import 'package:exam_app/features/auth/data/models/forget_password_response.dart';
+import 'package:exam_app/features/auth/data/models/reset_password_response.dart';
+import 'package:exam_app/features/auth/data/models/verify_reset_code_response.dart';
 import 'package:exam_app/features/auth/domain/entities/auth_entity.dart';
 import 'package:exam_app/features/auth/domain/entities/forget_password_entity.dart';
 import 'package:exam_app/features/auth/domain/entities/reset_password_entity.dart';
@@ -48,20 +51,38 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<BaseResponse<ForgetPasswordEntity>> forgotPassword({required ForgetPasswordRequest request}) {
-    // TODO: implement forgotPassword
-    throw UnimplementedError();
+  Future<BaseResponse<ForgetPasswordEntity>> forgotPassword({required ForgetPasswordRequest request})async {
+    final response = await _authRemoteDataSource.forgetPassword(request);
+
+    switch (response) {
+      case SuccessBaseResponse<ForgetPasswordResponse>():
+        return SuccessBaseResponse<ForgetPasswordEntity>(data: response.data.toEntity());
+      case ErrorBaseResponse<ForgetPasswordResponse>():
+        return ErrorBaseResponse.fromErrorMsg(response.errMessage);
+    }
   }
 
   @override
-  Future<BaseResponse<ResetPasswordEntity>> resetPassword({required ResetPasswordRequest request}) {
-    // TODO: implement resetPassword
-    throw UnimplementedError();
+  Future<BaseResponse<ResetPasswordEntity>> resetPassword({required ResetPasswordRequest request}) async{
+    final response = await _authRemoteDataSource.resetPassword(request);
+
+    switch (response) {
+      case SuccessBaseResponse<ResetPasswordResponse>():
+        return SuccessBaseResponse<ResetPasswordEntity>(data: response.data.toEntity());
+      case ErrorBaseResponse<ResetPasswordResponse>():
+        return ErrorBaseResponse.fromErrorMsg(response.errMessage);
+    }
   }
 
   @override
-  Future<BaseResponse<VerifyResetCodeEntity>> verifyResetCode({required VerifyResetCodeRequest request}) {
-    // TODO: implement verifyResetCode
-    throw UnimplementedError();
+  Future<BaseResponse<VerifyResetCodeEntity>> verifyResetCode({required VerifyResetCodeRequest request}) async {
+    final response = await _authRemoteDataSource.verifyResetCode(request);
+
+    switch (response) {
+      case SuccessBaseResponse<VerifyResetCodeResponse>():
+        return SuccessBaseResponse<VerifyResetCodeEntity>(data: response.data.toEntity());
+      case ErrorBaseResponse<VerifyResetCodeResponse>():
+        return ErrorBaseResponse.fromErrorMsg(response.errMessage);
+    }
   }
 }

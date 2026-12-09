@@ -9,7 +9,7 @@ class AppEndpoints {
   static const String deleteMe = 'auth/deleteMe';
   static const String editProfile = 'auth/editProfile';
   static const String logout = 'auth/logout';
-  static const String forgotPassword = 'auth/forgotPassword';
+  static const String forgetPassword = 'auth/forgotPassword';
   static const String profileData = 'auth/profileData';
   static const String verifyResetCode = 'auth/verifyResetCode';
   static const String resetPassword = 'auth/resetPassword';

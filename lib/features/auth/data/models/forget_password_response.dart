@@ -1,21 +1,28 @@
-import 'package:exam_app/features/auth/domain/entities/forget_password_entity.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'forget_password_response.freezed.dart';
+import 'package:exam_app/features/auth/domain/entities/forget_password_entity.dart';
+import 'package:json_annotation/json_annotation.dart';
+
 part 'forget_password_response.g.dart';
 
-@freezed
-abstract class ForgetPasswordResponse with _$ForgetPasswordResponse {
-  const factory ForgetPasswordResponse({
-    String? message,
-  }) = _ForgetPasswordResponse;
+@JsonSerializable()
+class ForgetPasswordResponse {
+  final String? message;
+
+  ForgetPasswordResponse({
+    this.message,
+  });
 
   factory ForgetPasswordResponse.fromJson(Map<String, dynamic> json) =>
       _$ForgetPasswordResponseFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$ForgetPasswordResponseToJson(this);
 }
 
 extension ForgetPasswordResponseMapper on ForgetPasswordResponse {
   ForgetPasswordEntity toEntity() {
-    return ForgetPasswordEntity(message: message);
+    return ForgetPasswordEntity(
+      message: message,
+    );
   }
 }

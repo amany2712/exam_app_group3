@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
@@ -6,6 +8,7 @@ import 'package:exam_app/features/auth/domain/request_params_class/sign_in_reque
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_view_model.dart';
+import 'package:exam_app/features/auth/presentation/views/forget_password_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/auth/presentation/widgets/auth_footer.dart';
 import 'package:exam_app/features/auth/presentation/widgets/custom_auth_button.dart';
@@ -175,6 +178,7 @@ class _SignInBodyState extends State<_SignInBody> {
                         GestureDetector(
                           onTap: () {
                             // TODO: context.push(ForgetPasswordView.routePath);
+                            context.push(AppRoutes.forgetPassword);
                           },
                           child: const Text(
                             AppStrings.forgetPassword,

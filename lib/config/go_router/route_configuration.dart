@@ -1,5 +1,6 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
+import 'package:exam_app/features/auth/presentation/views/forget_password_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/home/presentation/views/home_view.dart';
@@ -8,6 +9,7 @@ import 'package:go_router/go_router.dart';
 class AppRoutes {
   static const signIn = '/sign-in';
   static const signUp = '/sign-up';
+  static const forgetPassword = '/forget_password';
   static const home = '/home';
 }
 
@@ -20,7 +22,9 @@ final GoRouter goRouter = GoRouter(
   redirect: (context, state) {
     final hasToken = getIt<TokenStorage>().token != null;
     final loc = state.matchedLocation;
-    final onAuthPage = loc == AppRoutes.signIn || loc == AppRoutes.signUp;
+    final onAuthPage = loc == AppRoutes.signIn ||
+    loc == AppRoutes.signUp ||
+    loc == AppRoutes.forgetPassword;
 
     if (hasToken && onAuthPage) return AppRoutes.home;
     if (!hasToken && !onAuthPage) return AppRoutes.signIn;
@@ -39,6 +43,10 @@ final GoRouter goRouter = GoRouter(
     GoRoute(
       path: AppRoutes.home,
       builder: (context, state) => const HomeView(),
+    ),
+     GoRoute(
+      path: AppRoutes.forgetPassword,
+      builder: (context, state) => const ForgetPasswordView(),
     ),
   ],
 );

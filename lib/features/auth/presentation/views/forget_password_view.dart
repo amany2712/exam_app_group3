@@ -1,8 +1,11 @@
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class ForgetPasswordView extends StatelessWidget {
+  static const routePath = "/forget_password";
+   static const routeName = "forget_password";
   const ForgetPasswordView({super.key});
 
   @override
@@ -13,7 +16,7 @@ class ForgetPasswordView extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-           // Navigator.pop(context);
+            context.pop(); // Navigate back to the previous screen
           },
         ),
       ),

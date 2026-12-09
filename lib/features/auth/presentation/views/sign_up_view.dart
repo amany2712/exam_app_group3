@@ -15,8 +15,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SignUpView extends StatelessWidget {
-  // static const routePath = "/sign_up";
-  // static const routeName = "sign_up";
+   static const routePath = "/sign_up";
+   static const routeName = "sign_up";
 
   const   SignUpView({super.key});
 

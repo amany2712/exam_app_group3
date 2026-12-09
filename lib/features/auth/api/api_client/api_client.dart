@@ -34,8 +34,8 @@ abstract class AuthApiClient {
   Future<LogoutResponse> logout();
 
   // Forget Password
-  @POST(AppEndpoints.forgotPassword)
-  Future<ForgetPasswordResponse> forgotPassword(
+  @POST(AppEndpoints.forgetPassword)
+  Future<ForgetPasswordResponse> forgetPassword(
     @Body() ForgetPasswordRequest request,
   );
 

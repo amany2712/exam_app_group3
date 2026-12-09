@@ -20,6 +20,7 @@ import '../../features/auth/api/data_sources/auth_remote_data_source_impl.dart'
     as _i405;
 import '../../features/auth/data/data_sources/remote/auth_remote_data_source.dart'
     as _i432;
+import '../../features/auth/data/repo/auth_repo_impl.dart' as _i984;
 import '../../features/auth/domain/repo/auth_repo.dart' as _i170;
 import '../../features/auth/domain/usecases/forget_password_usecase.dart'
     as _i948;
@@ -28,6 +29,7 @@ import '../../features/auth/domain/usecases/reset_password_usecase.dart'
 import '../../features/auth/domain/usecases/sign_in_usecase.dart' as _i259;
 import '../../features/auth/domain/usecases/sign_up_usecase.dart' as _i860;
 import '../../features/auth/domain/usecases/vserify_reset_code.dart' as _i244;
+import '../../features/auth/presentation/cubit/auth_view_model.dart' as _i745;
 import '../dio/dio_module.dart' as _i977;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -40,6 +42,15 @@ extension GetItInjectableX on _i174.GetIt {
     final dioModule = _$DioModule();
     gh.lazySingleton<_i361.Dio>(() => dioModule.dio);
     gh.lazySingleton<_i1001.TokenStorage>(() => _i1001.TokenStorage());
+    gh.lazySingleton<_i658.AuthApiClient>(
+      () => _i658.AuthApiClient(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i432.AuthRemoteDataSource>(
+      () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
+    );
+    gh.lazySingleton<_i170.AuthRepo>(
+      () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
+    );
     gh.lazySingleton<_i948.ForgetPasswordUsecase>(
       () => _i948.ForgetPasswordUsecase(gh<_i170.AuthRepo>()),
     );
@@ -55,8 +66,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i244.VErifyResetCodeUsecase>(
       () => _i244.VErifyResetCodeUsecase(gh<_i170.AuthRepo>()),
     );
-    gh.lazySingleton<_i432.AuthRemoteDataSource>(
-      () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
+    gh.factory<_i745.AuthViewModel>(
+      () => _i745.AuthViewModel(
+        gh<_i860.SignUpUseCase>(),
+        gh<_i259.SignInUseCase>(),
+        gh<_i1001.TokenStorage>(),
+      ),
     );
     return this;
   }
