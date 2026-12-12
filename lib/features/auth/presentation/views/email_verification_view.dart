@@ -1,137 +1,239 @@
+
+import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/extensions/media_query_extension.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
+import 'package:exam_app/features/auth/domain/request_params_class/verify_reset_code_request.dart';
+import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
+import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
+import 'package:exam_app/features/auth/presentation/cubit/auth_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
-class EmailVerificationView extends StatelessWidget {
-  const EmailVerificationView({super.key});
+class EmailVerificationView extends StatefulWidget {
+  final String email;
+
+  const EmailVerificationView({
+    super.key,
+    required this.email,
+  });
+
+  @override
+  State<EmailVerificationView> createState() =>
+      _EmailVerificationViewState();
+}
+
+class _EmailVerificationViewState
+    extends State<EmailVerificationView> {
+  final List<TextEditingController> _controllers =
+      List.generate(4, (_) => TextEditingController());
+
+  final List<FocusNode> _focusNodes =
+      List.generate(4, (_) => FocusNode());
+
+  String get _otp {
+    return _controllers.map((controller) => controller.text).join();
+  }
+
+  void _verifyCode() {
+    if (_otp.length != 4) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please enter the verification code'),
+        ),
+      );
+      return;
+    }
+
+    context.read<AuthViewModel>().doEvent(
+      VerifyResetCodeEvent(
+        VerifyResetCodeRequest(resetCode: _otp),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    for (final controller in _controllers) {
+      controller.dispose();
+    }
+
+    for (final node in _focusNodes) {
+      node.dispose();
+    }
+
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final otpDecoration = Theme.of(context)
-    .inputDecorationTheme
-    .copyWith(
-  filled: true,
-  fillColor: AppColors.lightBlueColor,
+        .inputDecorationTheme
+        .copyWith(
+          filled: true,
+          fillColor: AppColors.lightBlueColor,
+          contentPadding: EdgeInsets.zero,
+          counterStyle: TextStyle(),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(
+              color: AppColors.primaryColor,
+              width: 1.5,
+            ),
+          ),
+        );
 
-  contentPadding: EdgeInsets.zero,
-
-  border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide.none,
-  ),
-
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide.none,
-  ),
-
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(
-      color: AppColors.primaryColor,
-      width: 1.5,
-    ),
-  ),
-
-  errorBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(
-      color: AppColors.txRedColor,
-      width: 1,
-    ),
-  ),
-
-  focusedErrorBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(
-      color: AppColors.txRedColor,
-      width: 1.5,
-    ),
-  ),
-);
     return Scaffold(
       appBar: AppBar(
         title: Text(AppStrings.forgetPasswordTitle),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-           // Navigator.pop(context);
-          },
+          onPressed: () => context.pop(),
         ),
       ),
-
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-          
-            children:[
-              Text(
-                AppStrings.emailVerificationSubtitle,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: Text(
-                  AppStrings.emailVerificationDescription,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                
-                ),
-              ),
-              const SizedBox(height: 32),
+          padding: const EdgeInsets.all(16),
+          child: BlocConsumer<AuthViewModel, AuthState>(
+            listenWhen: (previous, current) {
+              return previous.verifyResetCodeState.data !=
+                      current.verifyResetCodeState.data ||
+                  previous.verifyResetCodeState.errMsg !=
+                      current.verifyResetCodeState.errMsg;
+            },
+            listener: (context, state) {
+              if (state.verifyResetCodeState.data != null) {
+                context.push(
+                  AppRoutes.resetPassword,
+                  extra: widget.email,
+                );
+              }
 
+              if (state.verifyResetCodeState.errMsg != null) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      state.verifyResetCodeState.errMsg!,
+                    ),
+                    backgroundColor: AppColors.txRedColor,
+                  ),
+                );
+              }
+            },
+            builder: (context, state) {
+              final isLoading =
+                  state.verifyResetCodeState.isLoading;
 
-             Row(
-             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-             children: List.generate(
-              4,
-             (index) {
-             return SizedBox(
-               width: context.screenWidth * 0.20,
-               height: context.screenHeight * 0.08,
-               child: TextFormField(
-                 keyboardType: TextInputType.number,
-                 textAlign: TextAlign.center,
-                 maxLength: 1,
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    AppStrings.emailVerificationSubtitle,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
 
-                 decoration: const InputDecoration(
-                 counterText: '',
-                 ).applyDefaults(otpDecoration),
-               ),
+                  const SizedBox(height: 16),
+
+                  SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      AppStrings.emailVerificationDescription,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                      textAlign: TextAlign.center,
+                      maxLines: 3,
+                    ),
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(4, (index) {
+                      return SizedBox(
+                        width: context.screenWidth * 0.20,
+                        height: context.screenHeight * 0.08,
+                        child: TextFormField(
+                          controller: _controllers[index],
+                          focusNode: _focusNodes[index],
+                          keyboardType: TextInputType.number,
+                          textAlign: TextAlign.center,
+                          maxLength: 1,
+                          decoration: const InputDecoration(
+                            counterText: '',
+                          ).applyDefaults(otpDecoration),
+                          onChanged: (value) {
+                            if (value.isNotEmpty && index < 3) {
+                              _focusNodes[index + 1].requestFocus();
+                            } else if (value.isEmpty && index > 0) {
+                              _focusNodes[index - 1].requestFocus();
+                            }
+                          },
+                        ),
+                      );
+                    }),
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  ElevatedButton(
+                    onPressed: isLoading ? null : _verifyCode,
+                    child: isLoading
+                        ? const SizedBox(
+                            height: 22,
+                            width: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text('Verify Code'),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        AppStrings.resendCodeQ,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      const SizedBox(width: 4),
+                      GestureDetector(
+                        onTap: () {
+                          // Resend code will be connected to the API later.
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Resend code is not available in mock mode',
+                              ),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          AppStrings.resendCode,
+                          style: Theme.of(context)
+                              .textTheme.bodyMedium
+                              ?.copyWith(
+                                color: AppColors.primaryColor,
+                                decoration: TextDecoration.underline,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               );
             },
-           ),
-          ),
-
-          const SizedBox(height: 24),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 4,
-            children: [
-              Text(
-                AppStrings.resendCodeQ,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-             
-              Text(
-                  AppStrings.resendCode,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.primaryColor,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-            ],
-          )
-
-
-              
-            ],
           ),
         ),
       ),

@@ -43,15 +43,13 @@ class AuthViewModel extends Cubit<AuthState> {
           rememberMe: authEvent.rememberMe,
         );
       case ForgetPasswordEvent():
-        // _handle(() => _forgetPasswordUseCase.forgetPasswordCall(authEvent.request));
+        _forgetPassword(authEvent);
+
       case VerifyResetCodeEvent():
-        // _handle(() => _verifyResetCodeUseCase.verifyResetCodeCall(authEvent.request));
+        _verifyResetCode(authEvent);
+
       case ResetPasswordEvent():
-        // _handle(() => _resetPasswordUseCase.resetPasswordCall(
-        //       newPassword: authEvent.newPassword,
-        //       confirmPassword: authEvent.confirmPassword,
-        //       email: authEvent.email,
-        //     ));
+        _resetPassword(authEvent);
     }
   }
 
@@ -96,4 +94,127 @@ class AuthViewModel extends Cubit<AuthState> {
       ),
     ));
   }
+
+
+  // ================= FORGET PASSWORD =================
+
+  Future<void> _forgetPassword(
+    ForgetPasswordEvent event,
+  ) async {
+    emit(
+      state.copyWith(
+        forgotPasswordState: const BaseState(
+          isLoading: true,
+        ),
+      ),
+    );
+
+    final result = await _forgetPasswordUseCase.forgetPasswordCall(
+      event.request,
+    );
+
+    switch (result) {
+      case SuccessBaseResponse():
+        emit(
+          state.copyWith(
+            forgotPasswordState: BaseState(
+              isLoading: false,
+              data: result.data,
+            ),
+          ),
+        );
+
+      case ErrorBaseResponse():
+        emit(
+          state.copyWith(
+            forgotPasswordState: BaseState(
+              isLoading: false,
+              errMsg: result.errMessage,
+            ),
+          ),
+        );
+    }
+  }
+
+   // ================= VERIFY RESET CODE =================
+
+  Future<void> _verifyResetCode(
+    VerifyResetCodeEvent event,
+  ) async {
+    emit(
+      state.copyWith(
+        verifyResetCodeState: const BaseState(
+          isLoading: true,
+        ),
+      ),
+    );
+
+    final result = await _verifyResetCodeUseCase.verifyResetCodeCall(
+      event.request,
+    );
+
+    switch (result) {
+      case SuccessBaseResponse():
+        emit(
+          state.copyWith(
+            verifyResetCodeState: BaseState(
+              isLoading: false,
+              data: result.data,
+            ),
+          ),
+        );
+
+      case ErrorBaseResponse():
+        emit(
+          state.copyWith(
+            verifyResetCodeState: BaseState(
+              isLoading: false,
+              errMsg: result.errMessage,
+            ),
+          ),
+        );
+    }
+  }
+
+    // ================= RESET PASSWORD =================
+
+  Future<void> _resetPassword(
+    ResetPasswordEvent event,
+  ) async {
+    emit(
+      state.copyWith(
+        resetPasswordState: const BaseState(
+          isLoading: true,
+        ),
+      ),
+    );
+
+    final result = await _resetPasswordUseCase.resetPasswordCall(
+      event.request,
+    );
+
+    switch (result) {
+      case SuccessBaseResponse():
+        emit(
+          state.copyWith(
+            resetPasswordState: BaseState(
+              isLoading: false,
+              data: result.data,
+            ),
+          ),
+        );
+
+      case ErrorBaseResponse():
+        emit(
+          state.copyWith(
+            resetPasswordState: BaseState(
+              isLoading: false,
+              errMsg: result.errMessage,
+            ),
+          ),
+        );
+    }
+  }
+
+
 }

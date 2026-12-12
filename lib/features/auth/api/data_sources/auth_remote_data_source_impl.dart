@@ -42,11 +42,30 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     }
   }
 
+  // ================= FORGET PASSWORD =================
+
   @override
-  Future<BaseResponse<ForgetPasswordResponse>> forgetPassword(ForgetPasswordRequest passwordRequest) async {
+  Future<BaseResponse<ForgetPasswordResponse>> forgetPassword(
+    ForgetPasswordRequest passwordRequest,
+  ) async {
     try {
-      final ForgetPasswordResponse response = await _apiClient.forgetPassword(passwordRequest);
-      return SuccessBaseResponse(data: response);
+      // TEMPORARY MOCK RESPONSE
+
+      await Future.delayed(const Duration(seconds: 1));
+
+      return SuccessBaseResponse(
+        data: ForgetPasswordResponse(
+          message: 'Reset code sent successfully',
+        ),
+      );
+
+      // REAL API - ENABLE WHEN BACKEND IS WORKING
+
+      // final response =
+      //     await _apiClient.forgetPassword(passwordRequest);
+      //
+      // return SuccessBaseResponse(data: response);
+
     } catch (e) {
       return ErrorBaseResponse<ForgetPasswordResponse>(
         errorObj: e,
@@ -54,11 +73,30 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     }
   }
 
+  // ================= RESET PASSWORD =================
+
   @override
-  Future<BaseResponse<ResetPasswordResponse>> resetPassword(ResetPasswordRequest resetPasswordRequest) async {
+  Future<BaseResponse<ResetPasswordResponse>> resetPassword(
+    ResetPasswordRequest resetPasswordRequest,
+  ) async {
     try {
-      final ResetPasswordResponse response = await _apiClient.resetPassword(resetPasswordRequest);
-      return SuccessBaseResponse(data: response);
+      // TEMPORARY MOCK RESPONSE
+
+      await Future.delayed(const Duration(seconds: 1));
+
+      return SuccessBaseResponse(
+        data: ResetPasswordResponse(
+          message: 'Password reset successfully',
+        ),
+      );
+
+      // REAL API - ENABLE WHEN BACKEND IS WORKING
+
+      // final response =
+      //     await _apiClient.resetPassword(resetPasswordRequest);
+      //
+      // return SuccessBaseResponse(data: response);
+
     } catch (e) {
       return ErrorBaseResponse<ResetPasswordResponse>(
         errorObj: e,
@@ -66,11 +104,36 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     }
   }
 
+  // ================= VERIFY RESET CODE =================
+
   @override
-  Future<BaseResponse<VerifyResetCodeResponse>> verifyResetCode(VerifyResetCodeRequest verifyCodeRequest) async {
+  Future<BaseResponse<VerifyResetCodeResponse>> verifyResetCode(
+    VerifyResetCodeRequest verifyCodeRequest,
+  ) async {
     try {
-      final VerifyResetCodeResponse response = await _apiClient.verifyResetCode(verifyCodeRequest);
-      return SuccessBaseResponse(data: response);
+      // TEMPORARY MOCK RESPONSE
+
+      await Future.delayed(const Duration(seconds: 1));
+
+      if (verifyCodeRequest.resetCode != '1234') {
+        return ErrorBaseResponse.fromErrorMsg(
+          'Invalid verification code',
+        );
+      }
+
+      return SuccessBaseResponse(
+        data: VerifyResetCodeResponse(
+          message: 'Code verified successfully',
+        ),
+      );
+
+      // REAL API - ENABLE WHEN BACKEND IS WORKING
+
+      // final response =
+      //     await _apiClient.verifyResetCode(verifyCodeRequest);
+      //
+      // return SuccessBaseResponse(data: response);
+
     } catch (e) {
       return ErrorBaseResponse<VerifyResetCodeResponse>(
         errorObj: e,
