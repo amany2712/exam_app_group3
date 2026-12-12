@@ -1,7 +1,7 @@
 import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/features/auth/domain/entities/auth_entity.dart';
 import 'package:exam_app/features/auth/domain/entities/user_entity.dart';
-
+//@freezed
 class AuthState {
   final BaseState<AuthEntity> authState;
 
