@@ -1,14 +1,18 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'forget_password_request.freezed.dart';
+import 'package:json_annotation/json_annotation.dart';
+
 part 'forget_password_request.g.dart';
 
-@freezed
-abstract class ForgetPasswordRequest with _$ForgetPasswordRequest {
-  const factory ForgetPasswordRequest({
-    required String email,
-  }) = _ForgetPasswordRequest;
+@JsonSerializable()
+class ForgetPasswordRequest {
+  final String email;
+
+  ForgetPasswordRequest({
+    required this.email,
+  });
 
   factory ForgetPasswordRequest.fromJson(Map<String, dynamic> json) =>
       _$ForgetPasswordRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ForgetPasswordRequestToJson(this);
 }

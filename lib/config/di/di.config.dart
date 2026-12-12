@@ -71,6 +71,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i860.SignUpUseCase>(),
         gh<_i259.SignInUseCase>(),
         gh<_i1001.TokenStorage>(),
+        gh<_i948.ForgetPasswordUsecase>(),
+        gh<_i244.VErifyResetCodeUsecase>(),
+        gh<_i474.ResetPasswordUsecase>(),
       ),
     );
     return this;

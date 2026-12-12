@@ -3,8 +3,11 @@ import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/features/auth/domain/entities/auth_entity.dart';
+import 'package:exam_app/features/auth/domain/usecases/forget_password_usecase.dart';
+import 'package:exam_app/features/auth/domain/usecases/reset_password_usecase.dart';
 import 'package:exam_app/features/auth/domain/usecases/sign_in_usecase.dart';
 import 'package:exam_app/features/auth/domain/usecases/sign_up_usecase.dart';
+import 'package:exam_app/features/auth/domain/usecases/vserify_reset_code.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,10 +19,17 @@ class AuthViewModel extends Cubit<AuthState> {
   final SignInUseCase _signInUseCase;
   final TokenStorage _tokenStorage;
 
+  final ForgetPasswordUsecase _forgetPasswordUseCase;
+  final VErifyResetCodeUsecase _verifyResetCodeUseCase;
+  final ResetPasswordUsecase _resetPasswordUseCase;
+
   AuthViewModel(
     this._signUpUseCase,
     this._signInUseCase,
     this._tokenStorage,
+    this._forgetPasswordUseCase,
+    this._verifyResetCodeUseCase,
+    this._resetPasswordUseCase,
   ) : super(AuthState());
 
   void doEvent(AuthEvent authEvent) {
@@ -32,6 +42,16 @@ class AuthViewModel extends Cubit<AuthState> {
           isSignIn: true,
           rememberMe: authEvent.rememberMe,
         );
+      case ForgetPasswordEvent():
+        // _handle(() => _forgetPasswordUseCase.forgetPasswordCall(authEvent.request));
+      case VerifyResetCodeEvent():
+        // _handle(() => _verifyResetCodeUseCase.verifyResetCodeCall(authEvent.request));
+      case ResetPasswordEvent():
+        // _handle(() => _resetPasswordUseCase.resetPasswordCall(
+        //       newPassword: authEvent.newPassword,
+        //       confirmPassword: authEvent.confirmPassword,
+        //       email: authEvent.email,
+        //     ));
     }
   }
 
@@ -39,6 +59,7 @@ class AuthViewModel extends Cubit<AuthState> {
     Future<BaseResponse<AuthEntity>> Function() call, {
     bool isSignIn = false,
     bool rememberMe = false,
+    
   }) async {
     _emit(isLoading: true);
 
