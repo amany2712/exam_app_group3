@@ -3,6 +3,7 @@ import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/extensions/media_query_extension.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
+import 'package:exam_app/features/auth/domain/request_params_class/forget_password_request.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/verify_reset_code_request.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
@@ -36,6 +37,10 @@ class _EmailVerificationViewState
     return _controllers.map((controller) => controller.text).join();
   }
 
+  bool get _isOtpComplete => _otp.length == 4;
+
+  // ================= VERIFY CODE =================
+
   void _verifyCode() {
     if (_otp.length != 4) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -49,6 +54,16 @@ class _EmailVerificationViewState
     context.read<AuthViewModel>().doEvent(
       VerifyResetCodeEvent(
         VerifyResetCodeRequest(resetCode: _otp),
+      ),
+    );
+  }
+
+  // ================= RESEND CODE =================
+
+  void _resendCode() {
+    context.read<AuthViewModel>().doEvent(
+      ForgetPasswordEvent(
+        ForgetPasswordRequest(email: widget.email),
       ),
     );
   }
@@ -74,7 +89,7 @@ class _EmailVerificationViewState
           filled: true,
           fillColor: AppColors.lightBlueColor,
           contentPadding: EdgeInsets.zero,
-          counterStyle: TextStyle(),
+          counterStyle: const TextStyle(),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,
@@ -108,9 +123,14 @@ class _EmailVerificationViewState
               return previous.verifyResetCodeState.data !=
                       current.verifyResetCodeState.data ||
                   previous.verifyResetCodeState.errMsg !=
-                      current.verifyResetCodeState.errMsg;
+                      current.verifyResetCodeState.errMsg ||
+                  previous.forgotPasswordState.data !=
+                      current.forgotPasswordState.data ||
+                  previous.forgotPasswordState.errMsg !=
+                      current.forgotPasswordState.errMsg;
             },
             listener: (context, state) {
+              // Verify Code Success
               if (state.verifyResetCodeState.data != null) {
                 context.push(
                   AppRoutes.resetPassword,
@@ -118,6 +138,7 @@ class _EmailVerificationViewState
                 );
               }
 
+              // Verify Code Error
               if (state.verifyResetCodeState.errMsg != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -128,10 +149,37 @@ class _EmailVerificationViewState
                   ),
                 );
               }
+
+              // Resend Code Success
+              if (state.forgotPasswordState.data != null) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      AppStrings.verificationCodeSentSuccess,
+                    ),
+                    backgroundColor: AppColors.txGreenColor,
+                  ),
+                );
+              }
+
+              // Resend Code Error
+              if (state.forgotPasswordState.errMsg != null) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      state.forgotPasswordState.errMsg!,
+                    ),
+                    backgroundColor: AppColors.txRedColor,
+                  ),
+                );
+              }
             },
             builder: (context, state) {
-              final isLoading =
+              final isVerifyLoading =
                   state.verifyResetCodeState.isLoading;
+
+              final isResending =
+                  state.forgotPasswordState.isLoading;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -171,6 +219,8 @@ class _EmailVerificationViewState
                             counterText: '',
                           ).applyDefaults(otpDecoration),
                           onChanged: (value) {
+                            setState(() {});
+
                             if (value.isNotEmpty && index < 3) {
                               _focusNodes[index + 1].requestFocus();
                             } else if (value.isEmpty && index > 0) {
@@ -185,8 +235,18 @@ class _EmailVerificationViewState
                   const SizedBox(height: 32),
 
                   ElevatedButton(
-                    onPressed: isLoading ? null : _verifyCode,
-                    child: isLoading
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: _isOtpComplete
+                          ? AppColors.primaryColor
+                          : AppColors.secondaryColor,
+                    ),
+                    onPressed:
+                        isVerifyLoading ||
+                                isResending ||
+                                !_isOtpComplete
+                            ? null
+                            : _verifyCode,
+                    child: isVerifyLoading
                         ? const SizedBox(
                             height: 22,
                             width: 22,
@@ -195,7 +255,7 @@ class _EmailVerificationViewState
                               color: Colors.white,
                             ),
                           )
-                        : const Text('Verify Code'),
+                        : const Text(AppStrings.verifyCodeTitle),
                   ),
 
                   const SizedBox(height: 24),
@@ -207,27 +267,32 @@ class _EmailVerificationViewState
                         AppStrings.resendCodeQ,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
+
                       const SizedBox(width: 4),
+
                       GestureDetector(
-                        onTap: () {
-                          // Resend code will be connected to the API later.
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Resend code is not available in mock mode',
+                        onTap: isResending || isVerifyLoading
+                            ? null
+                            : _resendCode,
+                        child: isResending
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Text(
+                                AppStrings.resendCode,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                      color: AppColors.primaryColor,
+                                      decoration:
+                                          TextDecoration.underline,
+                                    ),
                               ),
-                            ),
-                          );
-                        },
-                        child: Text(
-                          AppStrings.resendCode,
-                          style: Theme.of(context)
-                              .textTheme.bodyMedium
-                              ?.copyWith(
-                                color: AppColors.primaryColor,
-                                decoration: TextDecoration.underline,
-                              ),
-                        ),
                       ),
                     ],
                   ),

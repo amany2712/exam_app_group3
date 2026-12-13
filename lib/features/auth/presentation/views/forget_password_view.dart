@@ -23,10 +23,21 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
 
+   bool _isEmailValid = false;
+  
+
   @override
   void dispose() {
     _emailController.dispose();
     super.dispose();
+  }
+
+   bool _validateEmail(String email) {
+    if (email.trim().isEmpty) return false;
+
+    return RegExp(
+      r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$',
+    ).hasMatch(email.trim());
   }
 
   void _sendEmail() {
@@ -114,6 +125,11 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                         labelText: AppStrings.emailLabel,
                         hintText: AppStrings.emailHint,
                       ),
+                      onChanged: (value) {
+                        setState(() {
+                          _isEmailValid = _validateEmail(value);
+                        });
+                      },
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
                           return 'Please enter your email';
@@ -134,12 +150,16 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                     ElevatedButton(
                       onPressed: isLoading ? null : _sendEmail,
                       style: Theme.of(context)
-                          .elevatedButtonTheme.style
-                          ?.copyWith(
-                            backgroundColor: WidgetStatePropertyAll(
-                              AppColors.secondaryColor,
-                            ),
-                          ),
+                            .elevatedButtonTheme
+                            .style
+                            ?.copyWith(
+                              backgroundColor: WidgetStatePropertyAll(
+                                _isEmailValid
+                                    ? AppColors.primaryColor
+                                    : AppColors.secondaryColor,
+                              ),
+                              ),
+                      
                       child: isLoading
                           ? const SizedBox(
                               height: 22,

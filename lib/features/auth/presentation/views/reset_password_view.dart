@@ -31,6 +31,14 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
 
+  bool _isPasswordValid = false;
+
+  bool get _isFormValid {
+    return _passwordController.text.length >= 6 &&
+        _confirmPasswordController.text.isNotEmpty &&
+        _passwordController.text == _confirmPasswordController.text;
+  }
+
   void _resetPassword() {
     if (!_formKey.currentState!.validate()) return;
 
@@ -75,9 +83,12 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
               if (state.resetPasswordState.data != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
+                    backgroundColor: AppColors.txGreenColor,
                     content: Text(
                       state.resetPasswordState.data!.message ??
-                          'Password reset successfully',
+                          AppStrings.resetPasswordSuccess,
+                    
+                          
                     ),
                   ),
                 );
@@ -126,6 +137,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
+                      onChanged: (value) {
+                        setState(() {
+                          _isPasswordValid = _isFormValid;
+                        });
+                      },
                       decoration: InputDecoration(
                         labelText: AppStrings.newPasswordLabel,
                         hintText: AppStrings.newPasswordHint,
@@ -144,11 +160,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter your new password';
+                          return AppStrings.newPasswordError;
                         }
 
                         if (value.length < 6) {
-                          return 'Password must be at least 6 characters';
+                          return AppStrings.passwordError;
                         }
 
                         return null;
@@ -160,6 +176,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                     TextFormField(
                       controller: _confirmPasswordController,
                       obscureText: _obscureConfirmPassword,
+                      onChanged: (value) {
+                        setState(() {
+                          _isPasswordValid = _isFormValid;
+                        });
+                      },
                       decoration: InputDecoration(
                         labelText: AppStrings.confirmNewPasswordLabel,
                         hintText: AppStrings.confirmNewPasswordHint,
@@ -179,11 +200,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please confirm your password';
+                          return AppStrings.confirmPasswordError;
                         }
 
                         if (value != _passwordController.text) {
-                          return 'Passwords do not match';
+                          return AppStrings.passwordsDoNotMatchError;
                         }
 
                         return null;
@@ -192,25 +213,34 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
                     const SizedBox(height: 48),
 
-                    ElevatedButton(
-                      onPressed: isLoading ? null : _resetPassword,
-                      style: Theme.of(context)
-                          .elevatedButtonTheme.style
-                          ?.copyWith(
-                            backgroundColor: WidgetStatePropertyAll(
-                              AppColors.secondaryColor,
-                            ),
-                          ),
-                      child: isLoading
-                          ? const SizedBox(
-                              height: 22,
-                              width: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: isLoading || !_isPasswordValid
+                            ? null
+                            : _resetPassword,
+                        style: Theme.of(context)
+                            .elevatedButtonTheme
+                            .style
+                            ?.copyWith(
+                              backgroundColor: WidgetStatePropertyAll(
+                                _isPasswordValid
+                                    ? AppColors.primaryColor
+                                    : AppColors.secondaryColor,
                               ),
-                            )
-                          : Text(AppStrings.forgetPasswordButton),
+                              
+                            ),
+                        child: isLoading
+                            ? const SizedBox(
+                                height: 22,
+                                width: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Text(AppStrings.forgetPasswordButton),
+                      ),
                     ),
                   ],
                 ),

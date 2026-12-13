@@ -12,7 +12,7 @@ class AppStrings {
 
   static const String resetPasswordSubtitle = 'Reset Password';
   static const String resetPasswordDescription = 'Password must not be empty and must contain 6 characters with upper case letter and one number at least ';
-
+  static const String resetPasswordSuccess = 'Password reset successfully';
   static const String forgetPasswordButton = 'Continue';
   static const String forgetPassword = 'Forget password?';
   static const String emailHint = 'Enter you email';
@@ -26,6 +26,10 @@ class AppStrings {
   static const String confirmPasswordHint = 'Confirm your password';
   static const String confirmNewPasswordHint = 'Confirm your new password';
   static const String confirmNewPasswordError = 'Password must not be empty and must contain 6 characters with upper case letter and one number at least ';
+  static const String passwordError = 'Password must be at least 6 characters';
+  static const String confirmPasswordError = 'Please confirm your password';
+  static const String passwordsDoNotMatchError = 'Passwords do not match';
+  static const String verificationCodeSentSuccess = 'Verification code sent successfully!';
 
   static const String resendCodeQ = 'Didn\'t receive code?';
   static const String resendCode = 'Resend';
@@ -48,6 +52,7 @@ class AppStrings {
   static const String logout= 'Logout';
   static const String signUpButton = 'Sign Up';
   static const String signUpTitle = 'Sign up';
+  static const String verifyCodeTitle = 'Verify Code';
   static const String alreadyHaveAnAccount = 'Already have an account?';
 
 
