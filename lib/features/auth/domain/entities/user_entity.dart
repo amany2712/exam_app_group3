@@ -1,17 +1,11 @@
 class UserEntity {
-  final String? id;
-  final String? username;
-  final String? firstName;
-  final String? lastName;
-  final String? phone;
+  final int? id;
+  final String? name;
   final String? email;
 
   const UserEntity({
     this.id,
-    this.username,
-    this.firstName,
-    this.lastName,
+    this.name,
     this.email,
-    this.phone,
   });
 }
