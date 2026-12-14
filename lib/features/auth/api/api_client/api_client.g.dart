@@ -21,16 +21,17 @@ class _AuthApiClient implements AuthApiClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<AuthApiResponse> signUP() async {
+  Future<AuthApiResponse> signUP(SignUpRequest request) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
     final _options = _setStreamType<AuthApiResponse>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'signup',
+            'auth/signup',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -48,16 +49,17 @@ class _AuthApiClient implements AuthApiClient {
   }
 
   @override
-  Future<AuthApiResponse> signIn() async {
+  Future<AuthApiResponse> signIn(SignInRequest request) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
     final _options = _setStreamType<AuthApiResponse>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'signin',
+            'auth/signin',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -84,7 +86,7 @@ class _AuthApiClient implements AuthApiClient {
       Options(method: 'PATCH', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'changePassword',
+            'auth/changePassword',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -111,7 +113,7 @@ class _AuthApiClient implements AuthApiClient {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'logout',
+            'auth/logout',
             queryParameters: queryParameters,
             data: _data,
           )

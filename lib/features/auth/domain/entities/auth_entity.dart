@@ -1,13 +1,13 @@
 import 'package:exam_app/features/auth/domain/entities/user_entity.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class AuthEntity {
-  final String? message;
-  final String? token;
-  final UserEntity? user;
+part 'auth_entity.freezed.dart';
 
-  const AuthEntity({
-    this.message,
-    this.token,
-    this.user,
-  });
+@freezed
+abstract class AuthEntity with _$AuthEntity {
+  const factory AuthEntity({
+    String? message,
+    String? token,
+    UserEntity? user,
+  }) = _AuthEntity;
 }
