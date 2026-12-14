@@ -6,7 +6,7 @@ import 'package:exam_app/features/auth/presentation/views/forget_password_view.d
 import 'package:exam_app/features/auth/presentation/views/reset_password_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
-import 'package:exam_app/features/home/presentation/views/home_view.dart';
+import 'package:exam_app/features/home/subjects/presentation/views/home_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
