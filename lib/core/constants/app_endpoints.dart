@@ -14,4 +14,10 @@ class AppEndpoints {
   static const String verifyResetCode = 'auth/verifyResetCode';
   static const String resetPassword = 'auth/resetPassword';
 
+  //All Subjects
+  static const String getAllSubjects = 'subjects';
+
+  //All Exams
+  static const String getAllExams = 'exams';
+
 }

@@ -31,6 +31,18 @@ import '../../features/auth/domain/usecases/sign_up_usecase.dart' as _i860;
 import '../../features/auth/domain/usecases/signin_usecase.dart' as _i435;
 import '../../features/auth/domain/usecases/vserify_reset_code.dart' as _i244;
 import '../../features/auth/presentation/cubit/auth_view_model.dart' as _i745;
+import '../../features/home/subjects/api/api_client/home_api_client.dart'
+    as _i29;
+import '../../features/home/subjects/api/data_sources/remote_data_source_impl.dart'
+    as _i721;
+import '../../features/home/subjects/data/repo/home_repo_impl.dart' as _i277;
+import '../../features/home/subjects/domain/repo/home_repo.dart' as _i235;
+import '../../features/home/subjects/domain/usecases/get_all_exams_usecase.dart'
+    as _i927;
+import '../../features/home/subjects/domain/usecases/get_all_subjects_usecase.dart'
+    as _i518;
+import '../../features/home/subjects/presentation/cubit/view_model.dart'
+    as _i357;
 import '../dio/dio_module.dart' as _i977;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -46,11 +58,30 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i658.AuthApiClient>(
       () => _i658.AuthApiClient(gh<_i361.Dio>()),
     );
+    gh.factory<_i29.HomeApiClient>(() => _i29.HomeApiClient(gh<_i361.Dio>()));
+    gh.factory<_i235.HomeRepo>(
+      () => _i277.HomeRepoImpl(remoteDataSource: gh<InvalidType>()),
+    );
+    gh.factory<_i721.RemoteDataSourceImpl>(
+      () => _i721.RemoteDataSourceImpl(homeApiClient: gh<_i29.HomeApiClient>()),
+    );
     gh.lazySingleton<_i432.AuthRemoteDataSource>(
       () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
     );
+    gh.factory<_i927.GetAllExamsUsecase>(
+      () => _i927.GetAllExamsUsecase(homeRepo: gh<_i235.HomeRepo>()),
+    );
+    gh.factory<_i518.GetAllSubjectsUsecase>(
+      () => _i518.GetAllSubjectsUsecase(homeRepo: gh<_i235.HomeRepo>()),
+    );
     gh.lazySingleton<_i170.AuthRepo>(
       () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
+    );
+    gh.factory<_i357.ViewModel>(
+      () => _i357.ViewModel(
+        getAllSubjectsUsecase: gh<_i518.GetAllSubjectsUsecase>(),
+        getAllExamsUsecase: gh<_i927.GetAllExamsUsecase>(),
+      ),
     );
     gh.lazySingleton<_i948.ForgetPasswordUsecase>(
       () => _i948.ForgetPasswordUsecase(gh<_i170.AuthRepo>()),
