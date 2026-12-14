@@ -28,6 +28,7 @@ import '../../features/auth/domain/usecases/reset_password_usecase.dart'
     as _i474;
 import '../../features/auth/domain/usecases/sign_in_usecase.dart' as _i259;
 import '../../features/auth/domain/usecases/sign_up_usecase.dart' as _i860;
+import '../../features/auth/domain/usecases/signin_usecase.dart' as _i435;
 import '../../features/auth/domain/usecases/vserify_reset_code.dart' as _i244;
 import '../../features/auth/presentation/cubit/auth_view_model.dart' as _i745;
 import '../dio/dio_module.dart' as _i977;
@@ -62,6 +63,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i860.SignUpUseCase>(
       () => _i860.SignUpUseCase(gh<_i170.AuthRepo>()),
+    );
+    gh.lazySingleton<_i435.SignInUseCase>(
+      () => _i435.SignInUseCase(gh<_i170.AuthRepo>()),
     );
     gh.lazySingleton<_i244.VErifyResetCodeUsecase>(
       () => _i244.VErifyResetCodeUsecase(gh<_i170.AuthRepo>()),
