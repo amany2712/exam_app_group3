@@ -35,6 +35,8 @@ import '../../features/home/subjects/api/api_client/home_api_client.dart'
     as _i29;
 import '../../features/home/subjects/api/data_sources/remote_data_source_impl.dart'
     as _i721;
+import '../../features/home/subjects/data/data_sources/remote_data_source.dart'
+    as _i113;
 import '../../features/home/subjects/data/repo/home_repo_impl.dart' as _i277;
 import '../../features/home/subjects/domain/repo/home_repo.dart' as _i235;
 import '../../features/home/subjects/domain/usecases/get_all_exams_usecase.dart'
@@ -59,14 +61,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i658.AuthApiClient(gh<_i361.Dio>()),
     );
     gh.factory<_i29.HomeApiClient>(() => _i29.HomeApiClient(gh<_i361.Dio>()));
-    gh.factory<_i235.HomeRepo>(
-      () => _i277.HomeRepoImpl(remoteDataSource: gh<InvalidType>()),
-    );
-    gh.factory<_i721.RemoteDataSourceImpl>(
+    gh.factory<_i113.RemoteDataSource>(
       () => _i721.RemoteDataSourceImpl(homeApiClient: gh<_i29.HomeApiClient>()),
     );
     gh.lazySingleton<_i432.AuthRemoteDataSource>(
       () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
+    );
+    gh.factory<_i235.HomeRepo>(
+      () => _i277.HomeRepoImpl(remoteDataSource: gh<_i113.RemoteDataSource>()),
     );
     gh.factory<_i927.GetAllExamsUsecase>(
       () => _i927.GetAllExamsUsecase(homeRepo: gh<_i235.HomeRepo>()),
