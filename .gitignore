@@ -79,3 +79,58 @@ ios/Flutter/flutter_export_environment.sh
 *.log
 *.swp
 .DS_Store
+
+
+# --- 1. Flutter / Dart Build & Cache ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# --- 2. Android / Gradle ---
+android/build/
+android/.gradle/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/local.properties
+android/gradlew.bat.orig
+*/android/*/gradle-wrapper.jar
+android/key.properties
+*/.jks
+*/.keystore
+
+# --- 3. iOS / macOS / Xcode ---
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Runner/GeneratedPluginRegistrant.*
+macos/Pods/
+macos/Flutter/ephemeral/
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+DerivedData/
+
+# --- 4. IDE & OS (إعدادات جهازك الشخصي) ---
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+devtools_options.yaml
+
+# --- 5. Secrets & Environment ---
+.env
+.env.*
+!.env.example
