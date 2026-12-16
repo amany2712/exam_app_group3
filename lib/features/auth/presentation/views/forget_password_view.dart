@@ -1,4 +1,5 @@
 
+import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
@@ -48,7 +49,9 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocProvider(
+      create: (_) => getIt<AuthViewModel>(), 
+     child:  Scaffold(
       appBar: AppBar(
         title: Text(AppStrings.forgetPasswordTitle),
         leading: IconButton(
@@ -154,6 +157,6 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
           ),
         ),
       ),
-    );
+    ));
   }
 }
