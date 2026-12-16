@@ -1,4 +1,5 @@
 
+import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
@@ -6,6 +7,7 @@ import 'package:exam_app/features/auth/domain/request_params_class/forget_passwo
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_view_model.dart';
+import 'package:exam_app/features/auth/presentation/widgets/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -32,32 +34,29 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
     super.dispose();
   }
 
-   bool _validateEmail(String email) {
-    if (email.trim().isEmpty) return false;
 
-    return RegExp(
-      r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$',
-    ).hasMatch(email.trim());
-  }
+  void _sendEmail(BuildContext context) {
+  if (!_formKey.currentState!.validate()) return;
 
-  void _sendEmail() {
-    if (!_formKey.currentState!.validate()) return;
+  final request = ForgetPasswordRequest(
+    email: _emailController.text.trim(),
+  );
 
-    final request = ForgetPasswordRequest(
-      email: _emailController.text.trim(),
-    );
-
-    context.read<AuthViewModel>().doEvent(
-      ForgetPasswordEvent(request),
-    );
-  }
+  context.read<AuthViewModel>().doEvent(
+    ForgetPasswordEvent(request),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(AppStrings.forgetPasswordTitle),
-        leading: IconButton(
+    return BlocProvider<AuthViewModel>(
+      create: (_) => getIt<AuthViewModel>(),
+      child: Builder(
+        builder:(context) {
+         return Scaffold(
+        appBar: AppBar(
+          title: Text(AppStrings.forgetPasswordTitle),
+          leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(),
         ),
@@ -66,12 +65,6 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: BlocConsumer<AuthViewModel, AuthState>(
-            listenWhen: (previous, current) {
-              return previous.forgotPasswordState.data !=
-                      current.forgotPasswordState.data ||
-                  previous.forgotPasswordState.errMsg !=
-                      current.forgotPasswordState.errMsg;
-            },
             listener: (context, state) {
               if (state.forgotPasswordState.data != null) {
                 context.push(
@@ -127,28 +120,16 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                       ),
                       onChanged: (value) {
                         setState(() {
-                          _isEmailValid = _validateEmail(value);
+                          _isEmailValid = Validators.validateEmail(value);
                         });
                       },
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your email';
-                        }
-
-                        if (!RegExp(
-                          r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$',
-                        ).hasMatch(value.trim())) {
-                          return 'Please enter a valid email';
-                        }
-
-                        return null;
-                      },
+                      validator: Validators.email,
                     ),
 
                     const SizedBox(height: 48),
 
                     ElevatedButton(
-                      onPressed: isLoading ? null : _sendEmail,
+                      onPressed: isLoading ? null : () => _sendEmail(context),
                       style: Theme.of(context)
                             .elevatedButtonTheme
                             .style
@@ -179,5 +160,9 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
         ),
       ),
     );
+        },
+        ),
+      
+      );
   }
 }

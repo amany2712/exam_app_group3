@@ -54,22 +54,15 @@ final GoRouter goRouter = GoRouter(
     ),
      GoRoute(
      path: AppRoutes.forgetPassword,
-     builder: (context, state) {
-     return BlocProvider(
-      create: (_) => getIt<AuthViewModel>(),
-      child: const ForgetPasswordView(),
-     );
-      },
+     builder: (context, state) => const ForgetPasswordView(),
     ),
     GoRoute(
       path: AppRoutes.verifyResetCode,
       builder: (context, state) {
         final email = state.extra as String;
+       return EmailVerificationView(email: email);
 
-        return BlocProvider(
-          create: (_) => getIt<AuthViewModel>(),
-          child: EmailVerificationView(email: email),
-        );
+        
       },
     ),
 
@@ -78,10 +71,7 @@ final GoRouter goRouter = GoRouter(
       builder: (context, state) {
         final email = state.extra as String;
 
-        return BlocProvider(
-          create: (_) => getIt<AuthViewModel>(),
-          child: ResetPasswordView(email: email),
-        );
+        return ResetPasswordView(email: email);
       },
     ),
   ],

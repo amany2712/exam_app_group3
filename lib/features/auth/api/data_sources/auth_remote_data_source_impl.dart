@@ -1,4 +1,6 @@
 import 'package:exam_app/config/base_response/base_response.dart';
+import 'package:exam_app/core/constants/app_strings.dart';
+import 'package:exam_app/core/utils/safe_call.dart';
 import 'package:exam_app/features/auth/api/api_client/api_client.dart';
 import 'package:exam_app/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
 import 'package:exam_app/features/auth/data/models/auth_api_response.dart';
@@ -12,7 +14,7 @@ import 'package:exam_app/features/auth/domain/request_params_class/sign_up_reque
 import 'package:exam_app/features/auth/domain/request_params_class/verify_reset_code_request.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: AuthRemoteDataSource)
+@Injectable(as: AuthRemoteDataSource)
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final AuthApiClient _apiClient;
   AuthRemoteDataSourceImpl(this._apiClient);
@@ -47,97 +49,79 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<BaseResponse<ForgetPasswordResponse>> forgetPassword(
     ForgetPasswordRequest passwordRequest,
-  ) async {
-    try {
-      // TEMPORARY MOCK RESPONSE
+  ) 
+ async {
+    //TODO: Uncomment this line when backend is ready
+    // return safeCall(() => _apiClient.forgetPassword(passwordRequest));
 
-      await Future.delayed(const Duration(seconds: 1));
+    return safeCall(() async {
+    await Future.delayed(
+      const Duration(seconds: 1),
+    );
 
-      return SuccessBaseResponse(
-        data: ForgetPasswordResponse(
-          message: 'Reset code sent successfully',
-        ),
-      );
-
-      // REAL API - ENABLE WHEN BACKEND IS WORKING
-
-      // final response =
-      //     await _apiClient.forgetPassword(passwordRequest);
-      //
-      // return SuccessBaseResponse(data: response);
-
-    } catch (e) {
-      return ErrorBaseResponse<ForgetPasswordResponse>(
-        errorObj: e,
-      );
-    }
+    return ForgetPasswordResponse(
+      message: AppStrings.resetcodeSuccess,
+    );
+  });
   }
+
 
   // ================= RESET PASSWORD =================
 
   @override
   Future<BaseResponse<ResetPasswordResponse>> resetPassword(
     ResetPasswordRequest resetPasswordRequest,
-  ) async {
-    try {
-      // TEMPORARY MOCK RESPONSE
+  ) 
+  async {
+    //TODO: Uncomment this line when backend is ready
+    // return safeCall(() => _apiClient.resetPassword(resetPasswordRequest));
 
-      await Future.delayed(const Duration(seconds: 1));
-
-      return SuccessBaseResponse(
-        data: ResetPasswordResponse(
-          message: 'Password reset successfully',
-        ),
+    return safeCall(() async {
+      await Future.delayed(
+        const Duration(seconds: 1),
       );
 
-      // REAL API - ENABLE WHEN BACKEND IS WORKING
-
-      // final response =
-      //     await _apiClient.resetPassword(resetPasswordRequest);
-      //
-      // return SuccessBaseResponse(data: response);
-
-    } catch (e) {
-      return ErrorBaseResponse<ResetPasswordResponse>(
-        errorObj: e,
+      return ResetPasswordResponse(
+        message: AppStrings.resetPasswordSuccess,
       );
-    }
+    });
+
+
   }
 
   // ================= VERIFY RESET CODE =================
 
   @override
-  Future<BaseResponse<VerifyResetCodeResponse>> verifyResetCode(
-    VerifyResetCodeRequest verifyCodeRequest,
-  ) async {
-    try {
-      // TEMPORARY MOCK RESPONSE
+  
+@override
+Future<BaseResponse<VerifyResetCodeResponse>> verifyResetCode(
+  VerifyResetCodeRequest verifyCodeRequest,
+) async {
+  //TODO: Uncomment this line when backend is ready
+  // return safeCall(
+  //   () => _apiClient.verifyResetCode(verifyCodeRequest),
+  // );
 
-      await Future.delayed(const Duration(seconds: 1));
+  // TEMPORARY MOCK RESPONSE
 
-      if (verifyCodeRequest.resetCode != '1234') {
-        return ErrorBaseResponse.fromErrorMsg(
-          'Invalid verification code',
-        );
-      }
+  await Future.delayed(
+    const Duration(seconds: 1),
+  );
 
-      return SuccessBaseResponse(
-        data: VerifyResetCodeResponse(
-          message: 'Code verified successfully',
-        ),
-      );
-
-      // REAL API - ENABLE WHEN BACKEND IS WORKING
-
-      // final response =
-      //     await _apiClient.verifyResetCode(verifyCodeRequest);
-      //
-      // return SuccessBaseResponse(data: response);
-
-    } catch (e) {
-      return ErrorBaseResponse<VerifyResetCodeResponse>(
-        errorObj: e,
-      );
-    }
+  if (verifyCodeRequest.resetCode != '1234') {
+    return ErrorBaseResponse.fromErrorMsg(
+      AppStrings.codeInvalidError,
+    );
   }
+
+  return safeCall(() async {
+    return VerifyResetCodeResponse(
+      message: AppStrings.codeVerifiedSuccess,
+    );
+  });
+
+  
+  
+}
+
 }

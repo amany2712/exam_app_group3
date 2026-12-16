@@ -4,7 +4,7 @@ import 'package:exam_app/features/auth/domain/repo/auth_repo.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/reset_password_request.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton()
+@injectable
 class ResetPasswordUsecase {
   AuthRepo authRepo;
   ResetPasswordUsecase(this.authRepo);

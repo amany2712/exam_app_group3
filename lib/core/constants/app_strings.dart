@@ -8,11 +8,17 @@ class AppStrings {
   static const String emailVerificationSubtitle = 'Email Verification';
   static const String emailVerificationDescription = 'Please enter your code that send to your email address ';
   static const String emailVerificationError = 'Invalid code';
+  static const String codeVerifiedSuccess = 'Code verified successfully ';
+  static const String codeInvalidError = 'Invalid verification code';
+
+  static const String emailRequired = 'Please enter your email';
+  static const String emailInvalid = 'Please enter a valid email';
 
 
   static const String resetPasswordSubtitle = 'Reset Password';
   static const String resetPasswordDescription = 'Password must not be empty and must contain 6 characters with upper case letter and one number at least ';
   static const String resetPasswordSuccess = 'Password reset successfully';
+  static const String resetcodeSuccess = 'Reset code sent successfully';
   static const String forgetPasswordButton = 'Continue';
   static const String forgetPassword = 'Forget password?';
   static const String emailHint = 'Enter you email';

@@ -1,4 +1,5 @@
 
+import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
@@ -39,18 +40,18 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
         _passwordController.text == _confirmPasswordController.text;
   }
 
-  void _resetPassword() {
-    if (!_formKey.currentState!.validate()) return;
+  void _resetPassword(BuildContext context) {
+  if (!_formKey.currentState!.validate()) return;
 
-    final request = ResetPasswordRequest(
-      email: widget.email,
-      newPassword: _passwordController.text,
-    );
+  final request = ResetPasswordRequest(
+    email: widget.email,
+    newPassword: _passwordController.text,
+  );
 
-    context.read<AuthViewModel>().doEvent(
-      ResetPasswordEvent(request),
-    );
-  }
+  context.read<AuthViewModel>().doEvent(
+    ResetPasswordEvent(request),
+  );
+}
 
   @override
   void dispose() {
@@ -61,7 +62,9 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocProvider<AuthViewModel>(
+      create: (_) => getIt<AuthViewModel>(),
+      child: Scaffold(  
       appBar: AppBar(
         title: Text(AppStrings.forgetPasswordTitle),
         leading: IconButton(
@@ -73,12 +76,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: BlocConsumer<AuthViewModel, AuthState>(
-            listenWhen: (previous, current) {
-              return previous.resetPasswordState.data !=
-                      current.resetPasswordState.data ||
-                  previous.resetPasswordState.errMsg !=
-                      current.resetPasswordState.errMsg;
-            },
+
             listener: (context, state) {
               if (state.resetPasswordState.data != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -218,7 +216,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       child: ElevatedButton(
                         onPressed: isLoading || !_isPasswordValid
                             ? null
-                            : _resetPassword,
+                            : () => _resetPassword(context),
                         style: Theme.of(context)
                             .elevatedButtonTheme
                             .style
@@ -249,6 +247,6 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

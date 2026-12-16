@@ -64,7 +64,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i113.RemoteDataSource>(
       () => _i721.RemoteDataSourceImpl(homeApiClient: gh<_i29.HomeApiClient>()),
     );
-    gh.lazySingleton<_i432.AuthRemoteDataSource>(
+    gh.factory<_i432.AuthRemoteDataSource>(
       () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
     );
     gh.factory<_i235.HomeRepo>(
@@ -85,11 +85,14 @@ extension GetItInjectableX on _i174.GetIt {
         getAllExamsUsecase: gh<_i927.GetAllExamsUsecase>(),
       ),
     );
-    gh.lazySingleton<_i948.ForgetPasswordUsecase>(
+    gh.factory<_i948.ForgetPasswordUsecase>(
       () => _i948.ForgetPasswordUsecase(gh<_i170.AuthRepo>()),
     );
-    gh.lazySingleton<_i474.ResetPasswordUsecase>(
+    gh.factory<_i474.ResetPasswordUsecase>(
       () => _i474.ResetPasswordUsecase(gh<_i170.AuthRepo>()),
+    );
+    gh.factory<_i244.VErifyResetCodeUsecase>(
+      () => _i244.VErifyResetCodeUsecase(gh<_i170.AuthRepo>()),
     );
     gh.lazySingleton<_i259.SignInUseCase>(
       () => _i259.SignInUseCase(gh<_i170.AuthRepo>()),
@@ -99,9 +102,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i435.SignInUseCase>(
       () => _i435.SignInUseCase(gh<_i170.AuthRepo>()),
-    );
-    gh.lazySingleton<_i244.VErifyResetCodeUsecase>(
-      () => _i244.VErifyResetCodeUsecase(gh<_i170.AuthRepo>()),
     );
     gh.factory<_i745.AuthViewModel>(
       () => _i745.AuthViewModel(

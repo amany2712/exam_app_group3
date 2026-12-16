@@ -103,8 +103,9 @@ class AuthViewModel extends Cubit<AuthState> {
   ) async {
     emit(
       state.copyWith(
-        forgotPasswordState: const BaseState(
+        forgotPasswordState: state.forgotPasswordState.copyWith(
           isLoading: true,
+          clearError: true,
         ),
       ),
     );
@@ -117,9 +118,11 @@ class AuthViewModel extends Cubit<AuthState> {
       case SuccessBaseResponse():
         emit(
           state.copyWith(
-            forgotPasswordState: BaseState(
+            forgotPasswordState: state.forgotPasswordState.copyWith(
               isLoading: false,
               data: result.data,
+              clearError: true,
+
             ),
           ),
         );
@@ -127,7 +130,7 @@ class AuthViewModel extends Cubit<AuthState> {
       case ErrorBaseResponse():
         emit(
           state.copyWith(
-            forgotPasswordState: BaseState(
+            forgotPasswordState: state.forgotPasswordState.copyWith(
               isLoading: false,
               errMsg: result.errMessage,
             ),
@@ -143,8 +146,9 @@ class AuthViewModel extends Cubit<AuthState> {
   ) async {
     emit(
       state.copyWith(
-        verifyResetCodeState: const BaseState(
+        verifyResetCodeState: state.verifyResetCodeState.copyWith(
           isLoading: true,
+          clearError: true,
         ),
       ),
     );
@@ -157,9 +161,10 @@ class AuthViewModel extends Cubit<AuthState> {
       case SuccessBaseResponse():
         emit(
           state.copyWith(
-            verifyResetCodeState: BaseState(
+            verifyResetCodeState: state.verifyResetCodeState.copyWith(
               isLoading: false,
               data: result.data,
+              clearError: true,
             ),
           ),
         );
@@ -167,7 +172,7 @@ class AuthViewModel extends Cubit<AuthState> {
       case ErrorBaseResponse():
         emit(
           state.copyWith(
-            verifyResetCodeState: BaseState(
+            verifyResetCodeState: state.verifyResetCodeState.copyWith(
               isLoading: false,
               errMsg: result.errMessage,
             ),
@@ -183,9 +188,10 @@ class AuthViewModel extends Cubit<AuthState> {
   ) async {
     emit(
       state.copyWith(
-        resetPasswordState: const BaseState(
+        resetPasswordState: state.resetPasswordState.copyWith(
           isLoading: true,
-        ),
+          clearError: true,
+        )
       ),
     );
 
@@ -197,9 +203,10 @@ class AuthViewModel extends Cubit<AuthState> {
       case SuccessBaseResponse():
         emit(
           state.copyWith(
-            resetPasswordState: BaseState(
+            resetPasswordState: state.resetPasswordState.copyWith(
               isLoading: false,
               data: result.data,
+              clearError: true,
             ),
           ),
         );
@@ -207,7 +214,7 @@ class AuthViewModel extends Cubit<AuthState> {
       case ErrorBaseResponse():
         emit(
           state.copyWith(
-            resetPasswordState: BaseState(
+            resetPasswordState: state.resetPasswordState.copyWith(
               isLoading: false,
               errMsg: result.errMessage,
             ),
