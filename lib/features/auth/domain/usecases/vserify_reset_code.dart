@@ -4,7 +4,7 @@ import 'package:exam_app/features/auth/domain/repo/auth_repo.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/verify_reset_code_request.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton()
+@injectable
 class VErifyResetCodeUsecase {
   AuthRepo authRepo;
   VErifyResetCodeUsecase(this.authRepo);

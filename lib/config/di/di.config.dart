@@ -52,11 +52,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i170.AuthRepo>(
       () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
     );
-    gh.lazySingleton<_i948.ForgetPasswordUsecase>(
+    gh.factory<_i948.ForgetPasswordUsecase>(
       () => _i948.ForgetPasswordUsecase(gh<_i170.AuthRepo>()),
     );
-    gh.lazySingleton<_i474.ResetPasswordUsecase>(
+    gh.factory<_i474.ResetPasswordUsecase>(
       () => _i474.ResetPasswordUsecase(gh<_i170.AuthRepo>()),
+    );
+    gh.factory<_i244.VErifyResetCodeUsecase>(
+      () => _i244.VErifyResetCodeUsecase(gh<_i170.AuthRepo>()),
     );
     gh.lazySingleton<_i259.SignInUseCase>(
       () => _i259.SignInUseCase(gh<_i170.AuthRepo>()),
@@ -66,9 +69,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i435.SignInUseCase>(
       () => _i435.SignInUseCase(gh<_i170.AuthRepo>()),
-    );
-    gh.lazySingleton<_i244.VErifyResetCodeUsecase>(
-      () => _i244.VErifyResetCodeUsecase(gh<_i170.AuthRepo>()),
     );
     gh.factory<_i745.AuthViewModel>(
       () => _i745.AuthViewModel(
