@@ -6,6 +6,7 @@ import 'package:exam_app/features/auth/domain/request_params_class/forget_passwo
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_view_model.dart';
+import 'package:exam_app/features/auth/presentation/widgets/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -32,13 +33,6 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
     super.dispose();
   }
 
-   bool _validateEmail(String email) {
-    if (email.trim().isEmpty) return false;
-
-    return RegExp(
-      r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$',
-    ).hasMatch(email.trim());
-  }
 
   void _sendEmail() {
     if (!_formKey.currentState!.validate()) return;
@@ -127,22 +121,10 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                       ),
                       onChanged: (value) {
                         setState(() {
-                          _isEmailValid = _validateEmail(value);
+                          _isEmailValid = Validators.validateEmail(value);
                         });
                       },
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your email';
-                        }
-
-                        if (!RegExp(
-                          r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$',
-                        ).hasMatch(value.trim())) {
-                          return 'Please enter a valid email';
-                        }
-
-                        return null;
-                      },
+                      validator: Validators.email,
                     ),
 
                     const SizedBox(height: 48),
