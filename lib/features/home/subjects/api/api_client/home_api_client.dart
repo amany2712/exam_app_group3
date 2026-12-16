@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:exam_app/core/constants/app_endpoints.dart';
+import 'package:exam_app/features/home/subjects/data/models/exams_response.dart';
 import 'package:exam_app/features/home/subjects/data/models/subjects_response.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
@@ -14,6 +15,9 @@ abstract class HomeApiClient {
 
   @GET(AppEndpoints.getAllSubjects)
   Future<SubjectsResponse> getAllSubjects();
+
+  @GET(AppEndpoints.getAllExams)
+  Future<ExamsResponse> getAllExams();
 }
 
 

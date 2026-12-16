@@ -1,3 +1,4 @@
+import 'package:exam_app/features/home/subjects/domain/entities/subject_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'subject_response.g.dart';
@@ -22,4 +23,12 @@ class Subject {
     factory Subject.fromJson(Map<String, dynamic> json) => _$SubjectFromJson(json);
 
     Map<String, dynamic> toJson() => _$SubjectToJson(this);
+
+    SubjectEntity toEntity() {
+      return SubjectEntity(
+        id: id,
+        name: name,
+        image: icon,
+      );
+    }
 }

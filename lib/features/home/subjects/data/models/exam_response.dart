@@ -1,3 +1,4 @@
+import 'package:exam_app/features/home/subjects/domain/entities/exam_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 part 'exam_response.g.dart';
 @JsonSerializable()
@@ -30,4 +31,15 @@ class Exam {
     factory Exam.fromJson(Map<String, dynamic> json) => _$ExamFromJson(json);
 
     Map<String, dynamic> toJson() => _$ExamToJson(this);
+
+    ExamEntity toEntity() {
+      return ExamEntity(
+        id: id,
+        title: title,
+        duration: duration,
+        subject: subject,
+        numberOfQuestions: numberOfQuestions,
+        active: active,
+      );
+    }
 }

@@ -1,20 +1,31 @@
+import 'package:exam_app/config/base_response/base_response.dart';
+import 'package:exam_app/core/utils/safe_call.dart';
 import 'package:exam_app/features/home/subjects/api/api_client/home_api_client.dart';
 import 'package:exam_app/features/home/subjects/data/data_sources/remote_data_source.dart';
+import 'package:exam_app/features/home/subjects/data/models/exams_response.dart';
 import 'package:exam_app/features/home/subjects/data/models/subjects_response.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: RemoteDataSource)
 class RemoteDataSourceImpl implements RemoteDataSource {
 
-  HomeApiClient homeApiClient;
+  HomeApiClient _homeApiClient;
 
-  RemoteDataSourceImpl({required this.homeApiClient});
+  RemoteDataSourceImpl({required this._homeApiClient});
 
   
   @override
-  Future<SubjectsResponse> getAllSubjects() {
-    // Implementation for fetching all subjects
-    throw UnimplementedError();
+  Future<BaseResponse<SubjectsResponse>> getAllSubjects() async {
+   return safeCall(
+    () => _homeApiClient.getAllSubjects()
+    );
+  }
+
+  @override
+  Future<BaseResponse<ExamsResponse>> getAllExams() async {
+    return safeCall(
+      () => _homeApiClient.getAllExams()
+      );
   }
 
 }
