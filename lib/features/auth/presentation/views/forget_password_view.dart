@@ -60,12 +60,6 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: BlocConsumer<AuthViewModel, AuthState>(
-            listenWhen: (previous, current) {
-              return previous.forgotPasswordState.data !=
-                      current.forgotPasswordState.data ||
-                  previous.forgotPasswordState.errMsg !=
-                      current.forgotPasswordState.errMsg;
-            },
             listener: (context, state) {
               if (state.forgotPasswordState.data != null) {
                 context.push(

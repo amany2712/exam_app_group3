@@ -73,12 +73,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: BlocConsumer<AuthViewModel, AuthState>(
-            listenWhen: (previous, current) {
-              return previous.resetPasswordState.data !=
-                      current.resetPasswordState.data ||
-                  previous.resetPasswordState.errMsg !=
-                      current.resetPasswordState.errMsg;
-            },
+
             listener: (context, state) {
               if (state.resetPasswordState.data != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
