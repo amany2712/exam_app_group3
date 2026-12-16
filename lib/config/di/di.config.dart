@@ -46,7 +46,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i658.AuthApiClient>(
       () => _i658.AuthApiClient(gh<_i361.Dio>()),
     );
-    gh.lazySingleton<_i432.AuthRemoteDataSource>(
+    gh.factory<_i432.AuthRemoteDataSource>(
       () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
     );
     gh.lazySingleton<_i170.AuthRepo>(
