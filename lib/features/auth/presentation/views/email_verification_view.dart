@@ -42,32 +42,32 @@ class _EmailVerificationViewState
 
   // ================= VERIFY CODE =================
 
-  void _verifyCode() {
-    if (_otp.length != 4) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter the verification code'),
-        ),
-      );
-      return;
-    }
-
-    context.read<AuthViewModel>().doEvent(
-      VerifyResetCodeEvent(
-        VerifyResetCodeRequest(resetCode: _otp),
+  void _verifyCode(BuildContext context) {
+  if (_otp.length != 4) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Please enter the verification code'),
       ),
     );
+    return;
   }
+
+  context.read<AuthViewModel>().doEvent(
+    VerifyResetCodeEvent(
+      VerifyResetCodeRequest(resetCode: _otp),
+    ),
+  );
+}
 
   // ================= RESEND CODE =================
 
-  void _resendCode() {
-    context.read<AuthViewModel>().doEvent(
-      ForgetPasswordEvent(
-        ForgetPasswordRequest(email: widget.email),
-      ),
-    );
-  }
+ void _resendCode(BuildContext context) {
+  context.read<AuthViewModel>().doEvent(
+    ForgetPasswordEvent(
+      ForgetPasswordRequest(email: widget.email),
+    ),
+  );
+}
 
   @override
   void dispose() {
@@ -108,7 +108,7 @@ class _EmailVerificationViewState
           ),
         );
 
-    return BlocProvider(
+    return BlocProvider<AuthViewModel>(
           create: (_) => getIt<AuthViewModel>(), 
     child: Scaffold(
       appBar: AppBar(
@@ -248,7 +248,7 @@ class _EmailVerificationViewState
                                 isResending ||
                                 !_isOtpComplete
                             ? null
-                            : _verifyCode,
+                            : () => _verifyCode(context),
                     child: isVerifyLoading
                         ? const SizedBox(
                             height: 22,
@@ -276,7 +276,7 @@ class _EmailVerificationViewState
                       GestureDetector(
                         onTap: isResending || isVerifyLoading
                             ? null
-                            : _resendCode,
+                            : () => _resendCode(context),
                         child: isResending
                             ? const SizedBox(
                                 width: 18,

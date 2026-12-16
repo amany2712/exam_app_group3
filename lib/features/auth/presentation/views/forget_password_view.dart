@@ -35,26 +35,28 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
   }
 
 
-  void _sendEmail() {
-    if (!_formKey.currentState!.validate()) return;
+  void _sendEmail(BuildContext context) {
+  if (!_formKey.currentState!.validate()) return;
 
-    final request = ForgetPasswordRequest(
-      email: _emailController.text.trim(),
-    );
+  final request = ForgetPasswordRequest(
+    email: _emailController.text.trim(),
+  );
 
-    context.read<AuthViewModel>().doEvent(
-      ForgetPasswordEvent(request),
-    );
-  }
+  context.read<AuthViewModel>().doEvent(
+    ForgetPasswordEvent(request),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<AuthViewModel>(), 
-     child:  Scaffold(
-      appBar: AppBar(
-        title: Text(AppStrings.forgetPasswordTitle),
-        leading: IconButton(
+    return BlocProvider<AuthViewModel>(
+      create: (_) => getIt<AuthViewModel>(),
+      child: Builder(
+        builder:(context) {
+         return Scaffold(
+        appBar: AppBar(
+          title: Text(AppStrings.forgetPasswordTitle),
+          leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(),
         ),
@@ -127,7 +129,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                     const SizedBox(height: 48),
 
                     ElevatedButton(
-                      onPressed: isLoading ? null : _sendEmail,
+                      onPressed: isLoading ? null : () => _sendEmail(context),
                       style: Theme.of(context)
                             .elevatedButtonTheme
                             .style
@@ -157,6 +159,10 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
           ),
         ),
       ),
-    ));
+    );
+        },
+        ),
+      
+      );
   }
 }

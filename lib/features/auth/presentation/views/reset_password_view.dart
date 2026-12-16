@@ -40,18 +40,18 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
         _passwordController.text == _confirmPasswordController.text;
   }
 
-  void _resetPassword() {
-    if (!_formKey.currentState!.validate()) return;
+  void _resetPassword(BuildContext context) {
+  if (!_formKey.currentState!.validate()) return;
 
-    final request = ResetPasswordRequest(
-      email: widget.email,
-      newPassword: _passwordController.text,
-    );
+  final request = ResetPasswordRequest(
+    email: widget.email,
+    newPassword: _passwordController.text,
+  );
 
-    context.read<AuthViewModel>().doEvent(
-      ResetPasswordEvent(request),
-    );
-  }
+  context.read<AuthViewModel>().doEvent(
+    ResetPasswordEvent(request),
+  );
+}
 
   @override
   void dispose() {
@@ -62,8 +62,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-          create: (_) => getIt<AuthViewModel>(),
+    return BlocProvider<AuthViewModel>(
+      create: (_) => getIt<AuthViewModel>(),
       child: Scaffold(  
       appBar: AppBar(
         title: Text(AppStrings.forgetPasswordTitle),
@@ -216,7 +216,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       child: ElevatedButton(
                         onPressed: isLoading || !_isPasswordValid
                             ? null
-                            : _resetPassword,
+                            : () => _resetPassword(context),
                         style: Theme.of(context)
                             .elevatedButtonTheme
                             .style

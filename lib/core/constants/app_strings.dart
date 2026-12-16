@@ -11,6 +11,9 @@ class AppStrings {
   static const String codeVerifiedSuccess = 'Code verified successfully ';
   static const String codeInvalidError = 'Invalid verification code';
 
+  static const String emailRequired = 'Please enter your email';
+  static const String emailInvalid = 'Please enter a valid email';
+
 
   static const String resetPasswordSubtitle = 'Reset Password';
   static const String resetPasswordDescription = 'Password must not be empty and must contain 6 characters with upper case letter and one number at least ';
