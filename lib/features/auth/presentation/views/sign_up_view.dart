@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
@@ -103,22 +104,7 @@ class _SignUpBodyState extends State<_SignUpBody> {
       previous.authState != current.authState,
       listener: (context, state) {
         final s = state.authState;
-        if (s.isLoading) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(content: Text(AppStrings.creatingAccountInTheBackground)),
-            );
-        } else if (s.errMsg != null) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(s.errMsg!)));
-        } else if (s.data != null) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(content: Text(AppStrings.accountCreatedSuccessfully)),
-            );
+         if (s.data != null) {
           // Sign up does not create a session: send the user to Login.
           context.go(AppRoutes.signIn);
         }

@@ -1,13 +1,17 @@
+import 'package:equatable/equatable.dart';
 import 'package:exam_app/features/auth/domain/entities/user_entity.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'auth_entity.freezed.dart';
+class AuthEntity extends Equatable {
+  final String? message;
+  final String? token;
+  final UserEntity? user;
 
-@freezed
-abstract class AuthEntity with _$AuthEntity {
-  const factory AuthEntity({
-    String? message,
-    String? token,
-    UserEntity? user,
-  }) = _AuthEntity;
+  const AuthEntity({
+    this.message,
+    this.token,
+    this.user,
+  });
+
+  @override
+  List<Object?> get props => [message, token, user];
 }

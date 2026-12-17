@@ -10,7 +10,7 @@ Future<void> main() async {
 
   // Load the remembered token (if "Remember me" was ticked) BEFORE the
   // router starts: its redirect reads TokenStorage to pick Home or Login.
-  await getIt<TokenStorage>().loadPersistedToken();
+  //await getIt<TokenStorage>().loadPersistedToken();
 
   runApp(const ExamApp());
 }

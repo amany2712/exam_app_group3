@@ -1,8 +1,9 @@
 import 'package:exam_app/config/base_response/base_response.dart';
-import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/features/auth/domain/entities/auth_entity.dart';
+import 'package:exam_app/features/auth/domain/request_params_class/sign_in_request.dart';
+import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
 import 'package:exam_app/features/auth/domain/usecases/sign_in_usecase.dart';
 import 'package:exam_app/features/auth/domain/usecases/sign_up_usecase.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
@@ -17,62 +18,97 @@ class AuthViewModel extends Cubit<AuthState> {
   final TokenStorage _tokenStorage;
 
   AuthViewModel(
-    this._signUpUseCase,
-    this._signInUseCase,
-    this._tokenStorage,
-  ) : super(AuthState());
+      this._signUpUseCase,
+      this._signInUseCase,
+      this._tokenStorage,
+      ) : super(AuthState.initial());
 
   void doEvent(AuthEvent authEvent) {
     switch (authEvent) {
       case SignUpEvent():
-        _handle(() => _signUpUseCase.signUpCall(authEvent.userData));
+        _signUp(authEvent.userData);
       case SignInEvent():
-        _handle(
-          () => _signInUseCase.signInCall(authEvent.userData),
-          isSignIn: true,
-          rememberMe: authEvent.rememberMe,
-        );
+        _signIn(authEvent.userData, rememberMe: authEvent.rememberMe);
     }
   }
 
-  Future<void> _handle(
-    Future<BaseResponse<AuthEntity>> Function() call, {
-    bool isSignIn = false,
-    bool rememberMe = false,
-  }) async {
-    _emit(isLoading: true);
+  Future<void> _signUp(SignUpRequest userData) async {
+    emit(state.copyWith(
+      authState: state.authState.copyWith(
+        isLoading: true,
+        errMsg: null,
+        data: null,
+      ),
+    ));
 
-    final apiResult = await call();
+    final apiResult = await _signUpUseCase.signUpCall(userData);
 
     switch (apiResult) {
       case SuccessBaseResponse<AuthEntity>():
-        if (isSignIn) {
-          final token = apiResult.data.token;
-          if (token == null || token.isEmpty) {
-            _emit(isLoading: false, errMsg: AppStrings.unExpectedServerResponse);
-            return;
-          }
-          // Save BEFORE emitting success so the router/Home already has it.
-          // persist == true only when "Remember me" was ticked.
-          await _tokenStorage.saveToken(token, persist: rememberMe);
-        }
-        _emit(isLoading: false, data: apiResult.data);
-
+      // Sign up does not create a session, so no token is saved here.
+        emit(state.copyWith(
+          authState: state.authState.copyWith(
+            isLoading: false,
+            errMsg: null,
+            data: apiResult.data,
+          ),
+        ));
       case ErrorBaseResponse<AuthEntity>():
-        _emit(isLoading: false, errMsg: apiResult.errMessage);
+        emit(state.copyWith(
+          authState: state.authState.copyWith(
+            isLoading: false,
+            errMsg: apiResult.errMessage,
+            data: null,
+          ),
+        ));
     }
   }
 
-  // Builds a FRESH BaseState each time. BaseState.copyWith uses
-  // `errMsg ?? this.errMsg`, so it can never clear an old error: a retry that
-  // succeeds would still carry the previous error message.
-  void _emit({required bool isLoading, String? errMsg, AuthEntity? data}) {
+  Future<void> _signIn(
+      SignInRequest userData, {
+        required bool rememberMe,
+      }) async {
     emit(state.copyWith(
-      authState: BaseState<AuthEntity>(
-        isLoading: isLoading,
-        errMsg: errMsg,
-        data: data,
+      authState: state.authState.copyWith(
+        isLoading: true,
+        errMsg: null,
+        data: null,
       ),
     ));
+
+    final apiResult = await _signInUseCase.signInCall(userData);
+
+    switch (apiResult) {
+      case SuccessBaseResponse<AuthEntity>():
+        final token = apiResult.data.token;
+        if (token == null || token.isEmpty) {
+          emit(state.copyWith(
+            authState: state.authState.copyWith(
+              isLoading: false,
+              errMsg: AppStrings.unExpectedServerResponse,
+              data: null,
+            ),
+          ));
+          return;
+        }
+        // Save BEFORE emitting success so the router/Home already has it.
+        // persist == true only when "Remember me" was ticked.
+        await _tokenStorage.saveToken(token, persist: rememberMe);
+        emit(state.copyWith(
+          authState: state.authState.copyWith(
+            isLoading: false,
+            errMsg: null,
+            data: apiResult.data,
+          ),
+        ));
+      case ErrorBaseResponse<AuthEntity>():
+        emit(state.copyWith(
+          authState: state.authState.copyWith(
+            isLoading: false,
+            errMsg: apiResult.errMessage,
+            data: null,
+          ),
+        ));
+    }
   }
 }

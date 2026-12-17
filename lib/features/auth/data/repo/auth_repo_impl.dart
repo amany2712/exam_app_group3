@@ -7,7 +7,7 @@ import 'package:exam_app/features/auth/domain/request_params_class/sign_in_reque
 import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: AuthRepo)
+@Injectable(as: AuthRepo)
 class AuthRepoImpl implements AuthRepo {
   final AuthRemoteDataSource _authRemoteDataSource;
 

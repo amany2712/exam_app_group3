@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
@@ -78,28 +79,7 @@ class _SignInBodyState extends State<_SignInBody> {
       previous.authState != current.authState,
       listener: (context, state) {
         final s = state.authState;
-
-        if (s.isLoading) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(content: Text(AppStrings.loggingInTheBackground)),
-            );
-        } else if (s.errMsg != null) {
-          // Wrong credentials / network problem: stay and let them retry.
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(
-              content: Text(
-                '${s.errMsg}\n ${AppStrings.pleaseCheckYourData}',
-              ),
-            ));
-        } else if (s.data != null) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(content: Text(AppStrings.loggedInSuccessfully)),
-            );
+        if (s.data != null) {
           // Token already saved by the view model -> safe to go Home.
           context.go(HomeView.routePath);
         }
@@ -201,7 +181,7 @@ class _SignInBodyState extends State<_SignInBody> {
                     const SizedBox(height: 12),
                     AuthFooter(
                       message: AppStrings.doNotHaveAccount,
-                      actionText: AppStrings.doNotHaveAccount,
+                      actionText: AppStrings.createAccount,
                       onPressed: () => context.push(AppRoutes.signUp),
                     ),
                   ],

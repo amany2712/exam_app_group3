@@ -57,9 +57,11 @@ class AppStrings {
   static const String pleaseCheckYourData = 'Please check your data and log in again!';
   static const String loggedInSuccessfully = 'Logged in successfully!';
   static const String doNotHaveAccount = "Don't have an account?";
+  static const String createAccount = "Create an account";
   static const String creatingAccountInTheBackground = 'Creating account in the background...';
   static const String rememberMe = 'Remember me';
   static const String home = 'Home';
+  static const String welcomeText = 'Welcome to\nExam App';
 
 
 

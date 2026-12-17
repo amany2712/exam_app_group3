@@ -1,15 +1,12 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/home/presentation/views/home_view.dart';
 import 'package:go_router/go_router.dart';
 
-class AppRoutes {
-  static const signIn = '/sign-in';
-  static const signUp = '/sign-up';
-  static const home = '/home';
-}
+
 
 final GoRouter goRouter = GoRouter(
   initialLocation: AppRoutes.signIn,
@@ -18,7 +15,7 @@ final GoRouter goRouter = GoRouter(
   //  - has a token  + on an auth page  -> go Home (remembered user skips login)
   //  - no token     + on a private page -> go to Login (also covers logout)
   redirect: (context, state) {
-    final hasToken = getIt<TokenStorage>().token != null;
+    final hasToken = getIt<TokenStorage>().getToken() != null;
     final loc = state.matchedLocation;
     final onAuthPage = loc == AppRoutes.signIn || loc == AppRoutes.signUp;
 

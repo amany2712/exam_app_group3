@@ -1,4 +1,5 @@
 
+import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -71,7 +72,7 @@ class _SplashViewState extends State<SplashView>
           child: ScaleTransition(
             scale: _scaleAnimation,
             child: const Text(
-              'Welcome to\nExam App',
+              AppStrings.welcomeText,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 36,
