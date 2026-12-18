@@ -29,6 +29,7 @@ class EmailVerificationView extends StatefulWidget {
 class _EmailVerificationViewState
     extends State<EmailVerificationView> {
   bool _isVerifying = false;
+  bool _isResending = false;
   final List<TextEditingController> _controllers =
       List.generate(4, (_) => TextEditingController());
 
@@ -65,6 +66,7 @@ class _EmailVerificationViewState
 
  void _resendCode(BuildContext context) {
    _isVerifying = false;
+   _isResending = true;
   context.read<AuthViewModel>().doEvent(
     ForgetPasswordEvent(
       ForgetPasswordRequest(email: widget.email),
@@ -125,55 +127,81 @@ class _EmailVerificationViewState
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: BlocConsumer<AuthViewModel, AuthState>(
+            listenWhen: (previous, current) {
+            return previous.forgotPasswordState !=
+            current.forgotPasswordState ||
+            previous.verifyResetCodeState !=
+            current.verifyResetCodeState;
+          },
 
             listener: (context, state) {
-              // Verify Code Success
-              if (_isVerifying && state.verifyResetCodeState.data != null) {
-                context.push(
-               AppRoutes.resetPassword,
-               extra: {
-               'email': widget.email,
-               'authViewModel': context.read<AuthViewModel>(),
-               },
-                );
-              }
 
-              // Verify Code Error
-              if (state.verifyResetCodeState.errMsg != null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      state.verifyResetCodeState.errMsg!,
-                    ),
-                    backgroundColor: AppColors.txRedColor,
-                  ),
-                );
-              }
+  // Verify Code Success
+  if (_isVerifying &&
+      !state.verifyResetCodeState.isLoading &&
+      state.verifyResetCodeState.data != null) {
 
-              // Resend Code Success
-              if (state.forgotPasswordState.data != null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      AppStrings.verificationCodeSentSuccess,
-                    ),
-                    backgroundColor: AppColors.txGreenColor,
-                  ),
-                );
-              }
+    _isVerifying = false;
 
-              // Resend Code Error
-              if (state.forgotPasswordState.errMsg != null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      state.forgotPasswordState.errMsg!,
-                    ),
-                    backgroundColor: AppColors.txRedColor,
-                  ),
-                );
-              }
-            },
+    context.push(
+      AppRoutes.resetPassword,
+      extra: {
+        'email': widget.email,
+        'authViewModel': context.read<AuthViewModel>(),
+      },
+    );
+  }
+
+  // Verify Code Error
+  if (state.verifyResetCodeState.errMsg != null) {
+    _isVerifying = false;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(state.verifyResetCodeState.errMsg!),
+        backgroundColor: AppColors.txRedColor,
+      ),
+    );
+  }
+
+  // Resend Code Success
+if (_isResending &&
+    !state.forgotPasswordState.isLoading &&
+    state.forgotPasswordState.data != null) {
+
+  _isResending = false;
+
+  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(
+      content: Text(
+        AppStrings.verificationCodeSentSuccess,
+      ),
+      backgroundColor: AppColors.txGreenColor,
+    ),
+  );
+}
+
+// Resend Code Error
+if (_isResending &&
+    !state.forgotPasswordState.isLoading &&
+    state.forgotPasswordState.errMsg != null) {
+
+  _isResending = false;
+
+  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        state.forgotPasswordState.errMsg!,
+      ),
+      backgroundColor: AppColors.txRedColor,
+    ),
+  );
+}
+},
             builder: (context, state) {
               final isVerifyLoading =
                   state.verifyResetCodeState.isLoading;

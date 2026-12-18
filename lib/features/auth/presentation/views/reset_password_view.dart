@@ -78,34 +78,36 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
           padding: const EdgeInsets.all(16),
           child: BlocConsumer<AuthViewModel, AuthState>(
             bloc: widget.authViewModel,
+             listenWhen: (previous, current) {
+    return previous.resetPasswordState.isLoading &&
+        !current.resetPasswordState.isLoading;
+  },
             listener: (context, state) {
-              if (state.resetPasswordState.data != null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    backgroundColor: AppColors.txGreenColor,
-                    content: Text(
-                      state.resetPasswordState.data!.message ??
-                          AppStrings.resetPasswordSuccess,
-                    
-                          
-                    ),
-                  ),
-                );
+  if (state.resetPasswordState.data != null &&
+      !state.resetPasswordState.isLoading) {
 
-                context.go(AppRoutes.signIn);
-              }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: AppColors.txGreenColor,
+        content: Text(
+          state.resetPasswordState.data!.message ??
+              AppStrings.resetPasswordSuccess,
+        ),
+      ),
+    );
 
-              if (state.resetPasswordState.errMsg != null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      state.resetPasswordState.errMsg!,
-                    ),
-                    backgroundColor: AppColors.txRedColor,
-                  ),
-                );
-              }
-            },
+    context.go(AppRoutes.signIn);
+  }
+
+  if (state.resetPasswordState.errMsg != null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(state.resetPasswordState.errMsg!),
+        backgroundColor: AppColors.txRedColor,
+      ),
+    );
+  }
+},
             builder: (context, state) {
               final isLoading =
                   state.resetPasswordState.isLoading;
