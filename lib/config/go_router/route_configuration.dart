@@ -1,13 +1,11 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
-import 'package:exam_app/features/auth/presentation/cubit/auth_view_model.dart';
 import 'package:exam_app/features/auth/presentation/views/email_verification_view.dart';
 import 'package:exam_app/features/auth/presentation/views/forget_password_view.dart';
 import 'package:exam_app/features/auth/presentation/views/reset_password_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/home/subjects/presentation/views/home_view.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRoutes {
@@ -67,12 +65,15 @@ final GoRouter goRouter = GoRouter(
     ),
 
     GoRoute(
-      path: AppRoutes.resetPassword,
-      builder: (context, state) {
-        final email = state.extra as String;
+     path: AppRoutes.resetPassword,
+     builder: (context, state) {
+     final extra = state.extra as Map<String, dynamic>;
 
-        return ResetPasswordView(email: email);
-      },
-    ),
+     return ResetPasswordView(
+      email: extra['email'],
+      authViewModel: extra['authViewModel'],
+      );
+    },
+   ),
   ],
 );
