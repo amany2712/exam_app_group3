@@ -1,5 +1,3 @@
-// lib/core/storage/token_storage.dart
-// pubspec: flutter_secure_storage: ^9.2.2
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';

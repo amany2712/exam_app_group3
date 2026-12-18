@@ -1,11 +1,22 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
+import 'package:exam_app/features/auth/presentation/views/email_verification_view.dart';
+import 'package:exam_app/features/auth/presentation/views/forget_password_view.dart';
+import 'package:exam_app/features/auth/presentation/views/reset_password_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/home/presentation/views/home_view.dart';
 import 'package:go_router/go_router.dart';
 
+class AppRoutes {
+  static const signIn = '/sign-in';
+  static const signUp = '/sign-up';
+  static const forgetPassword = '/forget_password';
+   static const verifyResetCode = '/verify-reset-code';
+  static const resetPassword = '/reset-password';
+  static const home = '/home';
+}
 
 
 final GoRouter goRouter = GoRouter(
@@ -16,8 +27,14 @@ final GoRouter goRouter = GoRouter(
   //  - no token     + on a private page -> go to Login (also covers logout)
   redirect: (context, state) {
     final hasToken = getIt<TokenStorage>().getToken() != null;
+    final hasToken = getIt<TokenStorage>().token != null;
     final loc = state.matchedLocation;
     final onAuthPage = loc == AppRoutes.signIn || loc == AppRoutes.signUp;
+    final onAuthPage = loc == AppRoutes.signIn ||
+    loc == AppRoutes.signUp ||
+    loc == AppRoutes.forgetPassword ||
+    loc == AppRoutes.verifyResetCode ||
+    loc == AppRoutes.resetPassword;
 
     if (hasToken && onAuthPage) return AppRoutes.home;
     if (!hasToken && !onAuthPage) return AppRoutes.signIn;
@@ -37,5 +54,30 @@ final GoRouter goRouter = GoRouter(
       path: AppRoutes.home,
       builder: (context, state) => const HomeView(),
     ),
+     GoRoute(
+     path: AppRoutes.forgetPassword,
+     builder: (context, state) => const ForgetPasswordView(),
+    ),
+    GoRoute(
+      path: AppRoutes.verifyResetCode,
+      builder: (context, state) {
+        final email = state.extra as String;
+       return EmailVerificationView(email: email);
+
+
+      },
+    ),
+
+    GoRoute(
+     path: AppRoutes.resetPassword,
+     builder: (context, state) {
+     final extra = state.extra as Map<String, dynamic>;
+
+     return ResetPasswordView(
+      email: extra['email'],
+      authViewModel: extra['authViewModel'],
+      );
+    },
+   ),
   ],
 );

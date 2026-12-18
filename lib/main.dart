@@ -10,6 +10,11 @@ Future<void> main() async {
 
   // Load the remembered token (if "Remember me" was ticked) BEFORE the
   // router starts: its redirect reads TokenStorage to pick Home or Login.
+  await getIt<TokenStorage>().loadPersistedToken();
+
+
+  // Load the remembered token (if "Remember me" was ticked) BEFORE the
+  // router starts: its redirect reads TokenStorage to pick Home or Login.
   //await getIt<TokenStorage>().loadPersistedToken();
 
   runApp(const ExamApp());
@@ -24,6 +29,11 @@ class ExamApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       routerConfig: goRouter,
       theme: AppTheme.lightTheme,
+      home: const Scaffold(
+        body: Center(
+          child: Text('Hello, World!'),
+        ),
+      ),
     );
   }
 }

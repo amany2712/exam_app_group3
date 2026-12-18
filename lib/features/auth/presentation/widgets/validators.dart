@@ -6,6 +6,12 @@ class Validators {
   static final _emailRx = RegExp(r'^[\w.+-]+@([\w-]+\.)+[\w-]{2,}$');
   static final _phoneRx = RegExp(r'^\+?[0-9]{8,15}$');
 
+  // Email
+  static bool validateEmail(String? email) {
+    final value = email?.trim() ?? '';
+    return value.isNotEmpty && _emailRx.hasMatch(value);
+  }
+
   static String? username(String? v) {
     final value = v?.trim() ?? '';
     if (value.isEmpty) return 'User name is required';
