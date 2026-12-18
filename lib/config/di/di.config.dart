@@ -43,6 +43,8 @@ import '../../features/home/subjects/domain/usecases/get_all_exams_usecase.dart'
     as _i927;
 import '../../features/home/subjects/domain/usecases/get_all_subjects_usecase.dart'
     as _i518;
+import '../../features/home/subjects/domain/usecases/get_exam_details.dart'
+    as _i500;
 import '../../features/home/subjects/presentation/cubit/subjects_view_model.dart'
     as _i647;
 import '../dio/dio_module.dart' as _i977;
@@ -83,6 +85,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i647.ViewModel(
         getAllSubjectsUsecase: gh<_i518.GetAllSubjectsUsecase>(),
         getAllExamsUsecase: gh<_i927.GetAllExamsUsecase>(),
+        getExamDetailsUseCase: gh<_i500.GetExamDetailsUseCase>(),
       ),
     );
     gh.factory<_i948.ForgetPasswordUsecase>(

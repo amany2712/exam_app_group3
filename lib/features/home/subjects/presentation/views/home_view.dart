@@ -3,13 +3,11 @@ import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
-import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeView extends StatelessWidget {
-  static const routePath = "/home";
-  static const routeName = "home";
+
   const HomeView({super.key});
 
   @override

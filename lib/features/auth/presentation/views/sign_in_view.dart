@@ -104,7 +104,7 @@ class _SignInBodyState extends State<_SignInBody> {
               const SnackBar(content: Text(AppStrings.loggedInSuccessfully)),
             );
           // Token already saved by the view model -> safe to go Home.
-          context.go(HomeView.routePath);
+          context.go(AppRoutes.home);
         }
       },
       buildWhen: (previous, current) =>
