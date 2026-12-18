@@ -28,6 +28,7 @@ class EmailVerificationView extends StatefulWidget {
 
 class _EmailVerificationViewState
     extends State<EmailVerificationView> {
+  bool _isVerifying = false;
   final List<TextEditingController> _controllers =
       List.generate(4, (_) => TextEditingController());
 
@@ -51,6 +52,7 @@ class _EmailVerificationViewState
     );
     return;
   }
+  _isVerifying = true;
 
   context.read<AuthViewModel>().doEvent(
     VerifyResetCodeEvent(
@@ -62,6 +64,7 @@ class _EmailVerificationViewState
   // ================= RESEND CODE =================
 
  void _resendCode(BuildContext context) {
+   _isVerifying = false;
   context.read<AuthViewModel>().doEvent(
     ForgetPasswordEvent(
       ForgetPasswordRequest(email: widget.email),
@@ -122,22 +125,16 @@ class _EmailVerificationViewState
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: BlocConsumer<AuthViewModel, AuthState>(
-            listenWhen: (previous, current) {
-              return previous.verifyResetCodeState.data !=
-                      current.verifyResetCodeState.data ||
-                  previous.verifyResetCodeState.errMsg !=
-                      current.verifyResetCodeState.errMsg ||
-                  previous.forgotPasswordState.data !=
-                      current.forgotPasswordState.data ||
-                  previous.forgotPasswordState.errMsg !=
-                      current.forgotPasswordState.errMsg;
-            },
+
             listener: (context, state) {
               // Verify Code Success
-              if (state.verifyResetCodeState.data != null) {
+              if (_isVerifying && state.verifyResetCodeState.data != null) {
                 context.push(
-                  AppRoutes.resetPassword,
-                  extra: widget.email,
+               AppRoutes.resetPassword,
+               extra: {
+               'email': widget.email,
+               'authViewModel': context.read<AuthViewModel>(),
+               },
                 );
               }
 

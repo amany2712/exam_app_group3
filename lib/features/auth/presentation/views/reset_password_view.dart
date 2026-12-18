@@ -1,5 +1,4 @@
 
-import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
@@ -13,10 +12,12 @@ import 'package:go_router/go_router.dart';
 
 class ResetPasswordView extends StatefulWidget {
   final String email;
+  final AuthViewModel authViewModel;
 
   const ResetPasswordView({
     super.key,
     required this.email,
+    required this.authViewModel,
   });
 
   @override
@@ -48,7 +49,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
     newPassword: _passwordController.text,
   );
 
-  context.read<AuthViewModel>().doEvent(
+  widget.authViewModel.doEvent(
     ResetPasswordEvent(request),
   );
 }
@@ -62,8 +63,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AuthViewModel>(
-      create: (_) => getIt<AuthViewModel>(),
+    return BlocProvider.value(
+      value: widget.authViewModel,
       child: Scaffold(  
       appBar: AppBar(
         title: Text(AppStrings.forgetPasswordTitle),
@@ -76,7 +77,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: BlocConsumer<AuthViewModel, AuthState>(
-
+            bloc: widget.authViewModel,
             listener: (context, state) {
               if (state.resetPasswordState.data != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
