@@ -5,7 +5,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class DioModule{
   
-  //@lazySingleton
+  @lazySingleton
   Dio get dio => Dio(
     BaseOptions(
       baseUrl: AppEndpoints.baseUrl,
