@@ -10,7 +10,7 @@ class SubjectsResponse  {
     @JsonKey(name: "metadata")
     final Metadata? metadata;
     @JsonKey(name: "subjects")
-    final List<Subject>? subjects;
+    final List<SubjectResponse>? subjects;
 
     SubjectsResponse({
         this.message,

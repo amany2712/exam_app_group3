@@ -5,11 +5,11 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class GetAllSubjectsUsecase {
-  HomeRepo homeRepo;
+  HomeRepo _homeRepo;
 
-  GetAllSubjectsUsecase({required this.homeRepo});
+  GetAllSubjectsUsecase({required this._homeRepo});
 
   Future<BaseResponse<SubjectsEntity>> call() async {
-    return await homeRepo.getAllSubjects();
+    return await _homeRepo.getAllSubjects();
   }
 }

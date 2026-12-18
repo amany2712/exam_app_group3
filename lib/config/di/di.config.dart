@@ -43,8 +43,8 @@ import '../../features/home/subjects/domain/usecases/get_all_exams_usecase.dart'
     as _i927;
 import '../../features/home/subjects/domain/usecases/get_all_subjects_usecase.dart'
     as _i518;
-import '../../features/home/subjects/presentation/cubit/view_model.dart'
-    as _i357;
+import '../../features/home/subjects/presentation/cubit/subjects_view_model.dart'
+    as _i647;
 import '../dio/dio_module.dart' as _i977;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -79,8 +79,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i170.AuthRepo>(
       () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
     );
-    gh.factory<_i357.ViewModel>(
-      () => _i357.ViewModel(
+    gh.factory<_i647.ViewModel>(
+      () => _i647.ViewModel(
         getAllSubjectsUsecase: gh<_i518.GetAllSubjectsUsecase>(),
         getAllExamsUsecase: gh<_i927.GetAllExamsUsecase>(),
       ),

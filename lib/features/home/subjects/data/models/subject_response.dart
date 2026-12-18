@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'subject_response.g.dart';
 @JsonSerializable()
-class Subject {
+class SubjectResponse {
     @JsonKey(name: "_id")
     final String? id;
     @JsonKey(name: "name")
@@ -13,16 +13,16 @@ class Subject {
     @JsonKey(name: "createdAt")
     final DateTime? createdAt;
 
-    Subject({
+    SubjectResponse({
         this.id,
         this.name,
         this.icon,
         this.createdAt,
     });
 
-    factory Subject.fromJson(Map<String, dynamic> json) => _$SubjectFromJson(json);
+    factory SubjectResponse.fromJson(Map<String, dynamic> json) => _$SubjectResponseFromJson(json);
 
-    Map<String, dynamic> toJson() => _$SubjectToJson(this);
+    Map<String, dynamic> toJson() => _$SubjectResponseToJson(this);
 
     SubjectEntity toEntity() {
       return SubjectEntity(

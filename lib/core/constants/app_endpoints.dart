@@ -20,4 +20,7 @@ class AppEndpoints {
   //All Exams
   static const String getAllExams = 'exams';
 
+  // Exam Details
+ static const String getExamDetails = 'exams/{examId}';
+
 }

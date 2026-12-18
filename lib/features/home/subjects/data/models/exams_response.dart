@@ -12,7 +12,7 @@ class ExamsResponse {
     @JsonKey(name: "metadata")
     final Metadata? metadata;
     @JsonKey(name: "exams")
-    final List<Exam>? exams;
+    final List<ExamResponse>? exams;
 
     ExamsResponse({
         this.message,

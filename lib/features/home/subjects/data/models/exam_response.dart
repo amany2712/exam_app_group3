@@ -2,7 +2,7 @@ import 'package:exam_app/features/home/subjects/domain/entities/exam_entity.dart
 import 'package:json_annotation/json_annotation.dart';
 part 'exam_response.g.dart';
 @JsonSerializable()
-class Exam {
+class ExamResponse {
     @JsonKey(name: "_id")
     final String? id;
     @JsonKey(name: "title")
@@ -18,7 +18,7 @@ class Exam {
     @JsonKey(name: "createdAt")
     final DateTime? createdAt;
 
-    Exam({
+    ExamResponse({
         this.id,
         this.title,
         this.duration,
@@ -28,9 +28,9 @@ class Exam {
         this.createdAt,
     });
 
-    factory Exam.fromJson(Map<String, dynamic> json) => _$ExamFromJson(json);
+    factory ExamResponse.fromJson(Map<String, dynamic> json) => _$ExamResponseFromJson(json);
 
-    Map<String, dynamic> toJson() => _$ExamToJson(this);
+    Map<String, dynamic> toJson() => _$ExamResponseToJson(this);
 
     ExamEntity toEntity() {
       return ExamEntity(
