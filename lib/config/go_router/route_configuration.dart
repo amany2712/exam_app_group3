@@ -9,15 +9,6 @@ import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/home/presentation/views/home_view.dart';
 import 'package:go_router/go_router.dart';
 
-class AppRoutes {
-  static const signIn = '/sign-in';
-  static const signUp = '/sign-up';
-  static const forgetPassword = '/forget_password';
-   static const verifyResetCode = '/verify-reset-code';
-  static const resetPassword = '/reset-password';
-  static const home = '/home';
-}
-
 
 final GoRouter goRouter = GoRouter(
   initialLocation: AppRoutes.signIn,
