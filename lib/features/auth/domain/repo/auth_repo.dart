@@ -13,7 +13,6 @@ import 'package:exam_app/features/auth/domain/request_params_class/verify_reset_
 abstract interface class AuthRepo {
   Future<BaseResponse<AuthEntity>> signUp({required SignUpRequest userData});
   Future<BaseResponse<AuthEntity>> signIn({required SignInRequest userData});
-abstract class AuthRepo {
 
 
   Future<BaseResponse<ForgetPasswordEntity>> forgotPassword({
@@ -27,7 +26,4 @@ abstract class AuthRepo {
   Future<BaseResponse<ResetPasswordEntity>> resetPassword({
     required ResetPasswordRequest request,
   });
-
-  Future<BaseResponse<AuthEntity>> signUp({required SignUpRequest userData});
-  Future<BaseResponse<AuthEntity>> signIn({required SignInRequest userData});
 }

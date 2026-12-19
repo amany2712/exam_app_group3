@@ -1,7 +1,9 @@
 import 'package:exam_app/core/constants/app_strings.dart';
-olllpimport 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
+import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../core/constants/app_strings.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});

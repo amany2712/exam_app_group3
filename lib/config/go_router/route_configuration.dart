@@ -27,9 +27,7 @@ final GoRouter goRouter = GoRouter(
   //  - no token     + on a private page -> go to Login (also covers logout)
   redirect: (context, state) {
     final hasToken = getIt<TokenStorage>().getToken() != null;
-    final hasToken = getIt<TokenStorage>().token != null;
     final loc = state.matchedLocation;
-    final onAuthPage = loc == AppRoutes.signIn || loc == AppRoutes.signUp;
     final onAuthPage = loc == AppRoutes.signIn ||
     loc == AppRoutes.signUp ||
     loc == AppRoutes.forgetPassword ||
