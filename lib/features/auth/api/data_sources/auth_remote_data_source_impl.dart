@@ -2,6 +2,7 @@ import 'package:exam_app/config/base_response/base_response.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/utils/safe_call.dart';
 import 'package:exam_app/features/auth/api/api_client/api_client.dart';
+import 'package:exam_app/features/auth/api/data_sources/safe_api_call.dart';
 import 'package:exam_app/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
 import 'package:exam_app/features/auth/data/models/auth_api_response.dart';
 import 'package:exam_app/features/auth/data/models/forget_password_response.dart';
@@ -21,27 +22,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   //ApiClient
   @override
-  Future<BaseResponse<AuthApiResponse>> signUp(SignUpRequest user) async {
-    try {
-      final AuthApiResponse response = await _apiClient.signUP(user);
-      return SuccessBaseResponse(data: response);
-    } catch (e) {
-      return ErrorBaseResponse<AuthApiResponse>(
-        errorObj: e,
-      );
-    }
+  Future<BaseResponse<AuthApiResponse>> signUp(SignUpRequest user) {
+    return safeApiCall(() => _apiClient.signUP(user));
   }
 
   @override
-  Future<BaseResponse<AuthApiResponse>> signIn(SignInRequest user) async {
-    try {
-      final AuthApiResponse response = await _apiClient.signIn(user);
-      return SuccessBaseResponse(data: response);
-    } catch (e) {
-      return ErrorBaseResponse<AuthApiResponse>(
-        errorObj: e,
-      );
-    }
+  Future<BaseResponse<AuthApiResponse>> signIn(SignInRequest user) {
+    return safeApiCall(() => _apiClient.signIn(user));
   }
 
   // ================= FORGET PASSWORD =================
@@ -49,79 +36,54 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<BaseResponse<ForgetPasswordResponse>> forgetPassword(
     ForgetPasswordRequest passwordRequest,
-  ) 
- async {
+  ) async {
     //TODO: Uncomment this line when backend is ready
     // return safeCall(() => _apiClient.forgetPassword(passwordRequest));
 
     return safeCall(() async {
-    await Future.delayed(
-      const Duration(seconds: 1),
-    );
+      await Future.delayed(const Duration(seconds: 1));
 
-    return ForgetPasswordResponse(
-      message: AppStrings.resetcodeSuccess,
-    );
-  });
+      return ForgetPasswordResponse(message: AppStrings.resetcodeSuccess);
+    });
   }
-
 
   // ================= RESET PASSWORD =================
 
   @override
   Future<BaseResponse<ResetPasswordResponse>> resetPassword(
     ResetPasswordRequest resetPasswordRequest,
-  ) 
-  async {
+  ) async {
     //TODO: Uncomment this line when backend is ready
     // return safeCall(() => _apiClient.resetPassword(resetPasswordRequest));
 
     return safeCall(() async {
-      await Future.delayed(
-        const Duration(seconds: 1),
-      );
+      await Future.delayed(const Duration(seconds: 1));
 
-      return ResetPasswordResponse(
-        message: AppStrings.resetPasswordSuccess,
-      );
+      return ResetPasswordResponse(message: AppStrings.resetPasswordSuccess);
     });
-
-
   }
 
   // ================= VERIFY RESET CODE =================
 
   @override
-  
-@override
-Future<BaseResponse<VerifyResetCodeResponse>> verifyResetCode(
-  VerifyResetCodeRequest verifyCodeRequest,
-) async {
-  //TODO: Uncomment this line when backend is ready
-  // return safeCall(
-  //   () => _apiClient.verifyResetCode(verifyCodeRequest),
-  // );
+  Future<BaseResponse<VerifyResetCodeResponse>> verifyResetCode(
+    VerifyResetCodeRequest verifyCodeRequest,
+  ) async {
+    //TODO: Uncomment this line when backend is ready
+    // return safeCall(
+    //   () => _apiClient.verifyResetCode(verifyCodeRequest),
+    // );
 
-  // TEMPORARY MOCK RESPONSE
+    // TEMPORARY MOCK RESPONSE
 
-  await Future.delayed(
-    const Duration(seconds: 1),
-  );
+    await Future.delayed(const Duration(seconds: 1));
 
-  if (verifyCodeRequest.resetCode != '1234') {
-    return ErrorBaseResponse.fromErrorMsg(
-      AppStrings.codeInvalidError,
-    );
+    if (verifyCodeRequest.resetCode != '1234') {
+      return ErrorBaseResponse.fromErrorMsg(AppStrings.codeInvalidError);
+    }
+
+    return safeCall(() async {
+      return VerifyResetCodeResponse(message: AppStrings.codeVerifiedSuccess);
+    });
   }
-
-  return safeCall(() async {
-    return VerifyResetCodeResponse(
-      message: AppStrings.codeVerifiedSuccess,
-    );
-  });
-
-  
-  
-}
-
 }

@@ -18,19 +18,18 @@ class AuthViewModel extends Cubit<AuthState> {
   final SignUpUseCase _signUpUseCase;
   final SignInUseCase _signInUseCase;
   final TokenStorage _tokenStorage;
-
   final ForgetPasswordUsecase _forgetPasswordUseCase;
   final VErifyResetCodeUsecase _verifyResetCodeUseCase;
   final ResetPasswordUsecase _resetPasswordUseCase;
 
   AuthViewModel(
-    this._signUpUseCase,
-    this._signInUseCase,
-    this._tokenStorage,
-    this._forgetPasswordUseCase,
-    this._verifyResetCodeUseCase,
-    this._resetPasswordUseCase,
-  ) : super(AuthState());
+      this._signUpUseCase,
+      this._signInUseCase,
+      this._tokenStorage,
+      this._forgetPasswordUseCase,
+      this._verifyResetCodeUseCase,
+      this._resetPasswordUseCase,
+      ) : super(AuthState());
 
   void doEvent(AuthEvent authEvent) {
     switch (authEvent) {
@@ -38,27 +37,26 @@ class AuthViewModel extends Cubit<AuthState> {
         _handle(() => _signUpUseCase.signUpCall(authEvent.userData));
       case SignInEvent():
         _handle(
-          () => _signInUseCase.signInCall(authEvent.userData),
+              () => _signInUseCase.signInCall(authEvent.userData),
           isSignIn: true,
           rememberMe: authEvent.rememberMe,
         );
       case ForgetPasswordEvent():
         _forgetPassword(authEvent);
-
       case VerifyResetCodeEvent():
         _verifyResetCode(authEvent);
-
       case ResetPasswordEvent():
         _resetPassword(authEvent);
     }
   }
 
+  // ================= SIGN IN / SIGN UP =================
+
   Future<void> _handle(
-    Future<BaseResponse<AuthEntity>> Function() call, {
-    bool isSignIn = false,
-    bool rememberMe = false,
-    
-  }) async {
+      Future<BaseResponse<AuthEntity>> Function() call, {
+        bool isSignIn = false,
+        bool rememberMe = false,
+      }) async {
     _emit(isLoading: true);
 
     final apiResult = await call();
@@ -68,15 +66,18 @@ class AuthViewModel extends Cubit<AuthState> {
         if (isSignIn) {
           final token = apiResult.data.token;
           if (token == null || token.isEmpty) {
-            _emit(isLoading: false, errMsg: AppStrings.unExpectedServerResponse);
+            _emit(
+              isLoading: false,
+              errMsg: AppStrings.unExpectedServerResponse,
+            );
             return;
           }
           // Save BEFORE emitting success so the router/Home already has it.
           // persist == true only when "Remember me" was ticked.
           await _tokenStorage.saveToken(token, persist: rememberMe);
         }
+        // Sign up does not create a session, so no token is saved there.
         _emit(isLoading: false, data: apiResult.data);
-
       case ErrorBaseResponse<AuthEntity>():
         _emit(isLoading: false, errMsg: apiResult.errMessage);
     }
@@ -95,12 +96,9 @@ class AuthViewModel extends Cubit<AuthState> {
     ));
   }
 
-
   // ================= FORGET PASSWORD =================
 
-  Future<void> _forgetPassword(
-    ForgetPasswordEvent event,
-  ) async {
+  Future<void> _forgetPassword(ForgetPasswordEvent event) async {
     emit(
       state.copyWith(
         forgotPasswordState: state.forgotPasswordState.copyWith(
@@ -122,11 +120,9 @@ class AuthViewModel extends Cubit<AuthState> {
               isLoading: false,
               data: result.data,
               clearError: true,
-
             ),
           ),
         );
-
       case ErrorBaseResponse():
         emit(
           state.copyWith(
@@ -139,11 +135,9 @@ class AuthViewModel extends Cubit<AuthState> {
     }
   }
 
-   // ================= VERIFY RESET CODE =================
+  // ================= VERIFY RESET CODE =================
 
-  Future<void> _verifyResetCode(
-    VerifyResetCodeEvent event,
-  ) async {
+  Future<void> _verifyResetCode(VerifyResetCodeEvent event) async {
     emit(
       state.copyWith(
         verifyResetCodeState: state.verifyResetCodeState.copyWith(
@@ -168,7 +162,6 @@ class AuthViewModel extends Cubit<AuthState> {
             ),
           ),
         );
-
       case ErrorBaseResponse():
         emit(
           state.copyWith(
@@ -181,17 +174,15 @@ class AuthViewModel extends Cubit<AuthState> {
     }
   }
 
-    // ================= RESET PASSWORD =================
+  // ================= RESET PASSWORD =================
 
-  Future<void> _resetPassword(
-    ResetPasswordEvent event,
-  ) async {
+  Future<void> _resetPassword(ResetPasswordEvent event) async {
     emit(
       state.copyWith(
         resetPasswordState: state.resetPasswordState.copyWith(
           isLoading: true,
           clearError: true,
-        )
+        ),
       ),
     );
 
@@ -210,7 +201,6 @@ class AuthViewModel extends Cubit<AuthState> {
             ),
           ),
         );
-
       case ErrorBaseResponse():
         emit(
           state.copyWith(
@@ -222,6 +212,4 @@ class AuthViewModel extends Cubit<AuthState> {
         );
     }
   }
-
-
 }

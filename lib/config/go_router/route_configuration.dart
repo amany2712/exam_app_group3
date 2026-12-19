@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/features/auth/presentation/views/email_verification_view.dart';
 import 'package:exam_app/features/auth/presentation/views/forget_password_view.dart';
@@ -17,6 +18,7 @@ class AppRoutes {
   static const home = '/home';
 }
 
+
 final GoRouter goRouter = GoRouter(
   initialLocation: AppRoutes.signIn,
 
@@ -24,7 +26,7 @@ final GoRouter goRouter = GoRouter(
   //  - has a token  + on an auth page  -> go Home (remembered user skips login)
   //  - no token     + on a private page -> go to Login (also covers logout)
   redirect: (context, state) {
-    final hasToken = getIt<TokenStorage>().token != null;
+    final hasToken = getIt<TokenStorage>().getToken() != null;
     final loc = state.matchedLocation;
     final onAuthPage = loc == AppRoutes.signIn ||
     loc == AppRoutes.signUp ||
@@ -60,7 +62,7 @@ final GoRouter goRouter = GoRouter(
         final email = state.extra as String;
        return EmailVerificationView(email: email);
 
-        
+
       },
     ),
 
