@@ -1,10 +1,14 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
+import 'package:exam_app/core/extensions/media_query_extension.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
+import 'package:exam_app/core/theme/app_text_theme.dart';
 import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_event.dart';
+import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_state.dart';
 import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_view_model.dart';
+import 'package:exam_app/features/home/subjects/presentation/widgets/subject_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -18,41 +22,108 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
-    @override
-  void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<SubjectsViewModel>().doEvent(
-  GetExamDetailsEvent(
-    examId: '69d980147c82914570305df7',
-  ),
-);
-    });
-  }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.primaryColor,
+    return BlocProvider<SubjectsViewModel>(
+      create: (context) => getIt<SubjectsViewModel>()..doEvent(GetAllSubjectsEvent()),
+      child: Scaffold(
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: AppColors.primaryColor,
-        automaticallyImplyLeading: false,
-        title: const Text(
-          AppStrings.home,
-          style: TextStyle(color: Colors.white, fontSize: 18),
-        ),
-        actions: [
-          IconButton(
-            tooltip: AppStrings.logout,
-            icon: const Icon(Icons.logout, color: Colors.white),
-            onPressed: () async {
-              // Forget the session (memory + saved token), then back to Login.
-              await getIt<TokenStorage>().clear();
-              if (context.mounted) context.go(AppRoutes.signIn);
-            },
+        title:  Text(
+          AppStrings.survey,
+          style: AppTextTheme.headline1.copyWith(
+            color: AppColors.txBlueColor,
           ),
-        ],
+          ),
+        backgroundColor: AppColors.txWhiteColor,
       ),
-    );
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextFormField(
+              decoration: InputDecoration(
+                hintText: AppStrings.search,
+                prefixIcon: const Icon(
+                  Icons.search,
+                  color: AppColors.txGreyColor,
+                  ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: const BorderSide(
+                    color: AppColors.txGreyColor,
+                  ),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: const BorderSide(
+                    color: AppColors.txGreyColor,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: const BorderSide(
+                    color: AppColors.txBlueColor,
+                  ),
+                ),
+
+              ),
+            ),
+
+            SizedBox(height: context.screenHeight * 0.04),
+            Text(
+              AppStrings.browseBySubject,
+              style: AppTextTheme.headline2
+            ),
+            SizedBox(height: context.screenHeight * 0.02),
+            Expanded(
+              child: BlocBuilder<SubjectsViewModel,SubjectsState>(
+                builder: (context, state) {
+                  final subjectsState = state.subjectsState;
+                   if (subjectsState.isLoading) {
+                     return const Center(
+                     child: CircularProgressIndicator(
+                      color: AppColors.primaryColor,
+                     ),
+                     );
+                   }
+                   if (subjectsState.errMsg != null) {
+                     return Center(
+                     child: Text(subjectsState.errMsg!),
+                     );
+                     }
+              
+                     final subjects = subjectsState.data?.subjects ?? [];
+              
+                   if (subjects.isEmpty) {
+                     return const Center(
+                     child: Text(AppStrings.subjectError),
+                     );
+                    }
+              
+                    return ListView.builder(
+                      itemCount: subjects.length,
+                      itemBuilder:(context, index) {
+                        final subject = subjects[index];
+                        return SubjectItem(
+                          image: subject.image,
+                          title: subject.name??'',
+                          onTap: () {
+                            
+                          },
+                        );
+                      } ,
+                      );
+                },
+                ),
+            )
+          ],
+        ),
+      ),
+
+
+    ),
+      );
   }
 }

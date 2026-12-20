@@ -74,6 +74,13 @@ class AppStrings {
   static const String home = 'Home';
   static const String subjectQuery = 'subject';
   static const String examId = 'examId';
+  static const String explore = 'Explore';
+  static const String results = 'Results';
+  static const String profile = 'Profile';
+  static const String survey = 'Survey';
+  static const String search = 'Search';
+  static const String browseBySubject = 'Browse by subject';
+  static const String subjectError = 'No subjects available';
 
 
 

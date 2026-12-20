@@ -4,7 +4,6 @@ import 'package:exam_app/features/home/subjects/domain/usecases/get_all_subjects
 import 'package:exam_app/features/home/subjects/domain/usecases/get_exam_details.dart';
 import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_event.dart';
 import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_state.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -46,14 +45,6 @@ class SubjectsViewModel extends Cubit<SubjectsState> {
     final response = await _getAllSubjectsUsecase();
     switch(response){
       case SuccessBaseResponse():
-      debugPrint('========== SUBJECTS SUCCESS ==========');
-     debugPrint('Message: ${response.data.message}');
-
-     for (var subject in response.data.subjects ?? []) {
-     debugPrint('Subject ID: ${subject.id}');
-     debugPrint('Subject Name: ${subject.name}');
-     debugPrint('Subject Image: ${subject.image}');
-     }
         emit(state.copyWith(
           subjectsState: state.subjectsState.copyWith(
             isLoading: false,
@@ -88,16 +79,6 @@ class SubjectsViewModel extends Cubit<SubjectsState> {
 
     switch (response) {
       case SuccessBaseResponse():
-       debugPrint('========== EXAMS SUCCESS ==========');
-  debugPrint('Message: ${response.data.message}');
-
-  for (var exam in response.data.exams ?? []) {
-    debugPrint('Exam ID: ${exam.id}');
-    debugPrint('Exam Title: ${exam.title}');
-    debugPrint('Subject ID: ${exam.subject}');
-    debugPrint('Duration: ${exam.duration}');
-    debugPrint('Questions: ${exam.numberOfQuestions}');
-  }
         emit(state.copyWith(
           examsState: state.examsState.copyWith(
             isLoading: false,
@@ -131,13 +112,6 @@ class SubjectsViewModel extends Cubit<SubjectsState> {
 
     switch (response) {
       case SuccessBaseResponse():
-      debugPrint('========== EXAM DETAILS SUCCESS ==========');
-
-  debugPrint('Message: ${response.data.message}');
-  debugPrint('Exam ID: ${response.data.exam?.id}');
-  debugPrint('Exam Title: ${response.data.exam?.title}');
-  debugPrint('Duration: ${response.data.exam?.duration}');
-  debugPrint('Questions: ${response.data.exam?.numberOfQuestions}');
         emit(state.copyWith(
           examDetailsState: state.examDetailsState.copyWith(
             isLoading: false,
