@@ -22,6 +22,12 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  final TextEditingController searchController = TextEditingController();
+  @override
+void dispose() {
+  searchController.dispose();
+  super.dispose();
+}
   @override
   Widget build(BuildContext context) {
     return BlocProvider<SubjectsViewModel>(
@@ -43,6 +49,12 @@ class _HomeViewState extends State<HomeView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TextFormField(
+              controller: searchController,
+              onChanged: (value) {
+                setState(() {
+                  
+                });
+              },
               decoration: InputDecoration(
                 hintText: AppStrings.search,
                 prefixIcon: const Icon(
@@ -95,6 +107,12 @@ class _HomeViewState extends State<HomeView> {
                      }
               
                      final subjects = subjectsState.data?.subjects ?? [];
+                     final filteredSubjects = subjects.where((subject) {
+                       final subjectName = subject.name?.toLowerCase() ?? '';
+                       final searchText = searchController.text.trim().toLowerCase();
+
+                        return subjectName.contains(searchText);
+                      }).toList();
               
                    if (subjects.isEmpty) {
                      return const Center(
@@ -103,15 +121,22 @@ class _HomeViewState extends State<HomeView> {
                     }
               
                     return ListView.builder(
-                      itemCount: subjects.length,
+                      itemCount: filteredSubjects.length,
                       itemBuilder:(context, index) {
-                        final subject = subjects[index];
+                        final subject = filteredSubjects[index];
                         return SubjectItem(
                           image: subject.image,
                           title: subject.name??'',
                           onTap: () {
-                            
-                          },
+                           context.push(
+                             AppRoutes.exams,
+                             extra: {
+                               AppStrings.subjectId: subject.id,
+                               AppStrings.subjectName: subject.name,
+                               AppStrings.subjectImage: subject.image,
+                              },
+                             );
+                           },
                         );
                       } ,
                       );

@@ -7,6 +7,7 @@ import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/home/profile/presentation/views/profile_view.dart';
 import 'package:exam_app/features/home/result/presentation/views/result_view.dart';
+import 'package:exam_app/features/home/subjects/presentation/views/exams_view.dart';
 import 'package:exam_app/features/home/subjects/presentation/views/navigation_bar_view.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,6 +20,7 @@ class AppRoutes {
   static const home = '/home';
   static const result = '/result';
   static const profile = '/profile';
+  static const exams = '/exams';
 }
 
 final GoRouter goRouter = GoRouter(
@@ -88,6 +90,19 @@ final GoRouter goRouter = GoRouter(
     GoRoute(
       path: AppRoutes.profile,
       builder: (context, state) => const ProfileView(),
-    )
+    ),
+
+   GoRoute(
+  path: AppRoutes.exams,
+  builder: (context, state) {
+    final extra = state.extra as Map<String, dynamic>;
+
+    return ExamsView(
+      subjectId: extra['subjectId'],
+      subjectName: extra['subjectName'],
+      subjectImage: extra['subjectImage'],
+    );
+  },
+),
   ],
 );

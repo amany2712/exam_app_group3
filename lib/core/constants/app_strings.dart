@@ -81,6 +81,9 @@ class AppStrings {
   static const String search = 'Search';
   static const String browseBySubject = 'Browse by subject';
   static const String subjectError = 'No subjects available';
+  static const String subjectId = "subjectId";
+  static const String subjectName = "subjectName";
+  static const String subjectImage = "subjectImage";
 
 
 
