@@ -3,13 +3,17 @@ sealed class SubjectsEvent {}
 class GetAllSubjectsEvent extends SubjectsEvent {}
 
 class GetAllExamsEvent extends SubjectsEvent {
-  final String? subjectId;
+  final String subjectId;
 
-  GetAllExamsEvent({this.subjectId});
+  GetAllExamsEvent({
+    required this.subjectId,
+  });
 }
 
 class GetExamDetailsEvent extends SubjectsEvent {
   final String examId;
 
-  GetExamDetailsEvent({required this.examId});
+  GetExamDetailsEvent({
+    required this.examId,
+  });
 }

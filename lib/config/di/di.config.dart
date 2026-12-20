@@ -84,11 +84,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i518.GetAllSubjectsUsecase>(
       () => _i518.GetAllSubjectsUsecase(homeRepo: gh<_i235.HomeRepo>()),
     );
+    gh.factory<_i500.GetExamDetailsUseCase>(
+      () => _i500.GetExamDetailsUseCase(homeRepo: gh<_i235.HomeRepo>()),
+    );
     gh.lazySingleton<_i170.AuthRepo>(
       () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
     );
-    gh.factory<_i647.ViewModel>(
-      () => _i647.ViewModel(
+    gh.factory<_i647.SubjectsViewModel>(
+      () => _i647.SubjectsViewModel(
         getAllSubjectsUsecase: gh<_i518.GetAllSubjectsUsecase>(),
         getAllExamsUsecase: gh<_i927.GetAllExamsUsecase>(),
         getExamDetailsUseCase: gh<_i500.GetExamDetailsUseCase>(),

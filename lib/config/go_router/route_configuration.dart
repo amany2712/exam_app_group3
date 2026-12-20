@@ -7,7 +7,9 @@ import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/home/profile/presentation/views/profile_view.dart';
 import 'package:exam_app/features/home/result/presentation/views/result_view.dart';
+import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_view_model.dart';
 import 'package:exam_app/features/home/subjects/presentation/views/home_view.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRoutes {
@@ -54,9 +56,12 @@ final GoRouter goRouter = GoRouter(
       builder: (context, state) => const SignUpView(),
     ),
     GoRoute(
-      path: AppRoutes.home,
-      builder: (context, state) => const HomeView(),
-    ),
+  path: AppRoutes.home,
+  builder: (context, state) => BlocProvider(
+    create: (context) => getIt<SubjectsViewModel>(),
+    child: const HomeView(),
+  ),
+),
     GoRoute(
       path: AppRoutes.forgetPassword,
       builder: (context, state) => const ForgetPasswordView(),

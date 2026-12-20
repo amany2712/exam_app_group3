@@ -3,13 +3,33 @@ import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
+import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_event.dart';
+import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class HomeView extends StatelessWidget {
+class HomeView extends StatefulWidget {
 
   const HomeView({super.key});
 
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+    @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<SubjectsViewModel>().doEvent(
+  GetExamDetailsEvent(
+    examId: '69d980147c82914570305df7',
+  ),
+);
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
