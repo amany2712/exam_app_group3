@@ -14,6 +14,7 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
+import '../../core/network/auth_interceptor.dart' as _i388;
 import '../../core/storage/token_storage.dart' as _i1001;
 import '../../features/auth/api/api_client/api_client.dart' as _i658;
 import '../../features/auth/api/data_sources/auth_remote_data_source_impl.dart'
@@ -57,8 +58,13 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
-    gh.lazySingleton<_i361.Dio>(() => dioModule.dio);
     gh.lazySingleton<_i1001.TokenStorage>(() => _i1001.TokenStorage());
+    gh.lazySingleton<_i388.AuthInterceptor>(
+      () => _i388.AuthInterceptor(gh<_i1001.TokenStorage>()),
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => dioModule.provideDio(gh<_i388.AuthInterceptor>()),
+    );
     gh.lazySingleton<_i658.AuthApiClient>(
       () => _i658.AuthApiClient(gh<_i361.Dio>()),
     );
