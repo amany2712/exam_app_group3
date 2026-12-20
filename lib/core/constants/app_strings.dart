@@ -84,6 +84,14 @@ class AppStrings {
   static const String subjectId = "subjectId";
   static const String subjectName = "subjectName";
   static const String subjectImage = "subjectImage";
+  static const String questions = "questions";
+  static const String minutes = "minutes";
+  static const String examError = 'No Exams available';
+
+
+  static const String duration = 'duration';
+  static const String numberOfQuestions = 'numberOfQuestions';
+  static const String title = 'title';
 
 
 

@@ -2,7 +2,6 @@ import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/extensions/media_query_extension.dart';
-import 'package:exam_app/core/storage/token_storage.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/core/theme/app_text_theme.dart';
 import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_event.dart';
