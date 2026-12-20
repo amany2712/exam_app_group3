@@ -5,6 +5,6 @@ import 'package:exam_app/features/home/subjects/domain/entities/subjects_entity.
 
 abstract class HomeRepo {
   Future<BaseResponse<SubjectsEntity>> getAllSubjects();
-  Future<BaseResponse<ExamsEntity>> getAllExams();
+  Future<BaseResponse<ExamsEntity>> getAllExams(String subjectId);
   Future<BaseResponse<ExamDetailsEntity>> getExamDetails(String examId);
 }

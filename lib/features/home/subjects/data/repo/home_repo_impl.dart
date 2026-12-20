@@ -16,8 +16,8 @@ import 'package:injectable/injectable.dart';
   HomeRepoImpl({required this._remoteDataSource});
 
   @override
-  Future<BaseResponse<ExamsEntity>> getAllExams() async{
-    final response = await _remoteDataSource.getAllExams();
+  Future<BaseResponse<ExamsEntity>> getAllExams( String subjectId,) async{
+    final response = await _remoteDataSource.getAllExams( subjectId );
     switch (response) {
       case SuccessBaseResponse<ExamsResponse>():
         return SuccessBaseResponse<ExamsEntity>(data: response.data.toEntity());

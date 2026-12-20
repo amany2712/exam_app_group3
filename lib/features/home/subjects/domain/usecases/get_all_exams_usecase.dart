@@ -9,7 +9,7 @@ class GetAllExamsUsecase {
 
   GetAllExamsUsecase({required this._homeRepo});
 
-  Future<BaseResponse<ExamsEntity>> call() async {
-    return await _homeRepo.getAllExams();
+  Future<BaseResponse<ExamsEntity>> call(String subjectId) async {
+    return await _homeRepo.getAllExams(subjectId);
   }
 }

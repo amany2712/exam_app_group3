@@ -23,9 +23,9 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   }
 
   @override
-  Future<BaseResponse<ExamsResponse>> getAllExams() async {
+  Future<BaseResponse<ExamsResponse>> getAllExams( String subjectId,) async {
     return safeCall(
-      () => _homeApiClient.getAllExams()
+      () => _homeApiClient.getAllExams( subjectId )
       );
   }
 

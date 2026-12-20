@@ -5,7 +5,7 @@ import 'package:exam_app/features/home/subjects/data/models/subjects_response.da
 
 abstract class RemoteDataSource {
   Future<BaseResponse<SubjectsResponse>> getAllSubjects();
-  Future<BaseResponse<ExamsResponse>> getAllExams();
+  Future<BaseResponse<ExamsResponse>> getAllExams( String subjectId);
   Future<BaseResponse<ExamDetailsResponse>> getExamDetails(String examId);
 
 }
