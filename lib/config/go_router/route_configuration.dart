@@ -117,6 +117,8 @@ GoRoute(
       numberOfQuestions: extra[AppStrings.numberOfQuestions],
       subjectName: extra[AppStrings.subjectName],
       title:extra[AppStrings.title], 
+      id: extra[AppStrings.id],
+      subjectImage:extra[AppStrings.subjectImage] ,
     );
   },
 ),

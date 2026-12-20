@@ -92,6 +92,13 @@ class AppStrings {
   static const String duration = 'duration';
   static const String numberOfQuestions = 'numberOfQuestions';
   static const String title = 'title';
+  static const String id = 'id';
+
+  static const String instructions = 'Instructions';
+  static const String instructionsDesc = 'Lorem ipsum dolor sit amet consectetur.';
+  static const String start = 'Start';
+  
+
 
 
 

@@ -35,10 +35,7 @@ class SubjectItem extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 12,
-            ),
+            padding: const EdgeInsets.all(32),
             child: Row(
               children: [
                 if (image != null && image!.isNotEmpty)

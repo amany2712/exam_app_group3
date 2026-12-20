@@ -89,7 +89,9 @@ Expanded(
                 AppStrings.duration : exam.duration,
                 AppStrings.numberOfQuestions :exam.numberOfQuestions,
                 AppStrings.subjectName : subjectName,
-                AppStrings.title :exam.title
+                AppStrings.title :exam.title,
+                AppStrings.id :exam.id,
+                AppStrings.subjectImage : subjectImage
               } );
             },
           );
