@@ -3,6 +3,7 @@
 //
 //     final getExamByIdResponse = getExamByIdResponseFromJson(jsonString);
 
+import 'package:exam_app/features/exams/domain/entities/get_exam_by_id_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
@@ -61,3 +62,22 @@ class Exam {
   Map<String, dynamic> toJson() => _$ExamToJson(this);
 }
 
+//to entity
+extension GetExamByIdResponseMapper on GetExamByIdResponse {
+  GetExamByIdEntity toEntity() => GetExamByIdEntity(
+    message: message,
+    exam: exam.toEntity(),
+  );
+}
+
+extension ExamMapper on Exam {
+  ExamEntity toEntity() => ExamEntity(
+    id: id,
+    title: title,
+    duration: duration,
+    subject: subject,
+    numberOfQuestions: numberOfQuestions,
+    active: active,
+    createdAt: createdAt,
+  );
+}

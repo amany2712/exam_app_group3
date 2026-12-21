@@ -2,6 +2,7 @@
 //
 //     final getAllQuestionsOnExamResponse = getAllQuestionsOnExamResponseFromJson(jsonString);
 
+import 'package:exam_app/features/exams/domain/entities/get_all_questions_on_exam_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
@@ -78,4 +79,32 @@ class Answer {
   factory Answer.fromJson(Map<String, dynamic> json) => _$AnswerFromJson(json);
 
   Map<String, dynamic> toJson() => _$AnswerToJson(this);
+}
+
+//to entity
+extension GetAllQuestionsOnExamResponseMapper on GetAllQuestionsOnExamResponse {
+  GetAllQuestionsOnExamEntity toEntity() => GetAllQuestionsOnExamEntity(
+    message: message,
+    questions: questions.map((e) => e.toEntity()).toList(),
+  );
+}
+
+extension QuestionMapper on Question {
+  QuestionEntity toEntity() => QuestionEntity(
+    id: id,
+    question: question,
+    answers: answers.map((e) => e.toEntity()).toList(),
+    type: type,
+    correct: correct,
+    subject: subject,
+    exam: exam,
+    createdAt: createdAt,
+  );
+}
+
+extension AnswerMapper on Answer {
+  AnswerEntity toEntity() => AnswerEntity(
+    answer: answer,
+    key: key,
+  );
 }

@@ -2,6 +2,7 @@
 //
 //     final checkQuestionsResponse = checkQuestionsResponseFromJson(jsonString);
 
+import 'package:exam_app/features/exams/domain/entities/check_questions_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
@@ -73,4 +74,30 @@ class Answers {
   factory Answers.fromJson(Map<String, dynamic> json) => _$AnswersFromJson(json);
 
   Map<String, dynamic> toJson() => _$AnswersToJson(this);
+}
+
+// to entity
+extension CheckQuestionsResponseMapper on CheckQuestionsResponse {
+  CheckQuestionsEntity toEntity() => CheckQuestionsEntity(
+    message: message,
+    correct: correct,
+    wrong: wrong,
+    total: total,
+    wrongQuestions: wrongQuestions.map((e) => e.toEntity()).toList(),
+    correctQuestions: correctQuestions,
+  );
+}
+
+extension WrongQuestionMapper on WrongQuestion {
+  WrongQuestionEntity toEntity() => WrongQuestionEntity(
+    qid: qid,
+    question: question,
+    inCorrectAnswer: inCorrectAnswer,
+    correctAnswer: correctAnswer,
+    answers: answers.toEntity(),
+  );
+}
+
+extension AnswersMapper on Answers {
+  AnswersEntity toEntity() => const AnswersEntity();
 }
