@@ -78,7 +78,22 @@ class _SignInBodyState extends State<_SignInBody> {
       listenWhen: (previous, current) =>
       previous.authState != current.authState,
       listener: (context, state) {
-        if (state.authState.data != null) {
+        final authState = state.authState;
+
+        if (authState.errMsg != null &&
+            authState.errMsg!.isNotEmpty) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(authState.errMsg!),
+                backgroundColor: AppColors.primaryColor,
+              ),
+            );
+          return;
+        }
+
+        if (authState.data != null) {
           // Token already saved by the view model -> safe to go Home.
           context.go(HomeView.routePath);
         }

@@ -31,7 +31,9 @@ class HomeView extends StatelessWidget {
             onPressed: () async {
               // Forget the session (memory + saved token), then back to Login.
               await getIt<TokenStorage>().clear();
-              if (context.mounted) context.go(AppRoutes.signIn);
+              if (context.mounted) {
+                context.go(AppRoutes.signIn);
+              }
             },
           ),
         ],

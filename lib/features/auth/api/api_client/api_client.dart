@@ -12,7 +12,6 @@ import 'package:exam_app/features/auth/domain/request_params_class/sign_in_reque
 import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/verify_reset_code_request.dart';
 import 'package:injectable/injectable.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_client.g.dart';

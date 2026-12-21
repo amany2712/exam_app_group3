@@ -101,8 +101,21 @@ class _SignUpBodyState extends State<_SignUpBody> {
       listenWhen: (previous, current) =>
       previous.authState != current.authState,
       listener: (context, state) {
-        final s = state.authState;
-         if (s.data != null) {
+        final authState = state.authState;
+
+        if (authState.errMsg != null &&
+            authState.errMsg!.isNotEmpty) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(authState.errMsg!),
+                backgroundColor: Colors.red,
+              ),
+            );
+          return;
+        }
+         if (authState.data != null) {
           // Sign up does not create a session: send the user to Login.
           context.go(AppRoutes.signIn);
         }
