@@ -29,7 +29,6 @@ import '../../features/auth/domain/usecases/reset_password_usecase.dart'
     as _i474;
 import '../../features/auth/domain/usecases/sign_in_usecase.dart' as _i259;
 import '../../features/auth/domain/usecases/sign_up_usecase.dart' as _i860;
-import '../../features/auth/domain/usecases/signin_usecase.dart' as _i435;
 import '../../features/auth/domain/usecases/vserify_reset_code.dart' as _i244;
 import '../../features/auth/presentation/cubit/auth_view_model.dart' as _i745;
 import '../../features/home/subjects/api/api_client/home_api_client.dart'
@@ -87,7 +86,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i500.GetExamDetailsUseCase>(
       () => _i500.GetExamDetailsUseCase(homeRepo: gh<_i235.HomeRepo>()),
     );
-    gh.lazySingleton<_i170.AuthRepo>(
+    gh.factory<_i170.AuthRepo>(
       () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
     );
     gh.factory<_i647.SubjectsViewModel>(
@@ -103,17 +102,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i474.ResetPasswordUsecase>(
       () => _i474.ResetPasswordUsecase(gh<_i170.AuthRepo>()),
     );
-    gh.factory<_i244.VErifyResetCodeUsecase>(
-      () => _i244.VErifyResetCodeUsecase(gh<_i170.AuthRepo>()),
-    );
-    gh.lazySingleton<_i259.SignInUseCase>(
+    gh.factory<_i259.SignInUseCase>(
       () => _i259.SignInUseCase(gh<_i170.AuthRepo>()),
     );
-    gh.lazySingleton<_i860.SignUpUseCase>(
+    gh.factory<_i860.SignUpUseCase>(
       () => _i860.SignUpUseCase(gh<_i170.AuthRepo>()),
     );
-    gh.lazySingleton<_i435.SignInUseCase>(
-      () => _i435.SignInUseCase(gh<_i170.AuthRepo>()),
+    gh.factory<_i244.VErifyResetCodeUsecase>(
+      () => _i244.VErifyResetCodeUsecase(gh<_i170.AuthRepo>()),
     );
     gh.factory<_i745.AuthViewModel>(
       () => _i745.AuthViewModel(

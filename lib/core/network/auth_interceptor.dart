@@ -12,8 +12,8 @@ class AuthInterceptor extends Interceptor {
   void onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
-  ) {
-    final token = _tokenStorage.token;
+  )async {
+    final token = await _tokenStorage.getToken();
 
     if (token != null && token.isNotEmpty) {
       options.headers['token'] = token;

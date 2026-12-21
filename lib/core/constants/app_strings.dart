@@ -40,7 +40,7 @@ class AppStrings {
   static const String resendCodeQ = 'Didn\'t receive code?';
   static const String resendCode = 'Resend';
 
-  
+
 
   static const String genericErrorMsg = 'something went wrong!';
   static const String userNameLabel = 'User Name';
@@ -99,6 +99,12 @@ class AppStrings {
   static const String start = 'Start';
   
 
+
+
+
+  static const String createAccount = "Create an account";
+
+  static const String welcomeText = 'Welcome to\nExam App';
 
 
 

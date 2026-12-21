@@ -143,7 +143,8 @@ class ExamDetailsView extends StatelessWidget {
                final examDetails = examDetailsState.data?.exam ??[];
                return ElevatedButton(
                 onPressed: () {
-                  
+                  //TODO: 
+                  //context.push(AppRoutes.exam)
                 },
                  child: Text(AppStrings.start,
                  style: AppTextTheme.buttonText,)
