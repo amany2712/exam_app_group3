@@ -35,6 +35,22 @@ import '../../features/exams/api/data_source/remote/remote_data_source.dart'
     as _i928;
 import '../../features/exams/data/repo/exam_repo_impl.dart' as _i639;
 import '../../features/exams/domain/repo/exam_repo.dart' as _i356;
+import '../../features/home/subjects/api/api_client/home_api_client.dart'
+    as _i29;
+import '../../features/home/subjects/api/data_sources/remote_data_source_impl.dart'
+    as _i721;
+import '../../features/home/subjects/data/data_sources/remote_data_source.dart'
+    as _i113;
+import '../../features/home/subjects/data/repo/home_repo_impl.dart' as _i277;
+import '../../features/home/subjects/domain/repo/home_repo.dart' as _i235;
+import '../../features/home/subjects/domain/usecases/get_all_exams_usecase.dart'
+    as _i927;
+import '../../features/home/subjects/domain/usecases/get_all_subjects_usecase.dart'
+    as _i518;
+import '../../features/home/subjects/domain/usecases/get_exam_details.dart'
+    as _i500;
+import '../../features/home/subjects/presentation/cubit/subjects_view_model.dart'
+    as _i647;
 import '../dio/dio_module.dart' as _i977;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -60,11 +76,34 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i658.AuthApiClient>(
       () => _i658.AuthApiClient(gh<_i361.Dio>()),
     );
+    gh.factory<_i29.HomeApiClient>(() => _i29.HomeApiClient(gh<_i361.Dio>()));
+    gh.factory<_i113.RemoteDataSource>(
+      () => _i721.RemoteDataSourceImpl(homeApiClient: gh<_i29.HomeApiClient>()),
+    );
     gh.factory<_i432.AuthRemoteDataSource>(
       () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
     );
+    gh.factory<_i235.HomeRepo>(
+      () => _i277.HomeRepoImpl(remoteDataSource: gh<_i113.RemoteDataSource>()),
+    );
+    gh.factory<_i927.GetAllExamsUsecase>(
+      () => _i927.GetAllExamsUsecase(homeRepo: gh<_i235.HomeRepo>()),
+    );
+    gh.factory<_i518.GetAllSubjectsUsecase>(
+      () => _i518.GetAllSubjectsUsecase(homeRepo: gh<_i235.HomeRepo>()),
+    );
+    gh.factory<_i500.GetExamDetailsUseCase>(
+      () => _i500.GetExamDetailsUseCase(homeRepo: gh<_i235.HomeRepo>()),
+    );
     gh.factory<_i170.AuthRepo>(
       () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
+    );
+    gh.factory<_i647.SubjectsViewModel>(
+      () => _i647.SubjectsViewModel(
+        getAllSubjectsUsecase: gh<_i518.GetAllSubjectsUsecase>(),
+        getAllExamsUsecase: gh<_i927.GetAllExamsUsecase>(),
+        getExamDetailsUseCase: gh<_i500.GetExamDetailsUseCase>(),
+      ),
     );
     gh.factory<_i948.ForgetPasswordUsecase>(
       () => _i948.ForgetPasswordUsecase(gh<_i170.AuthRepo>()),
