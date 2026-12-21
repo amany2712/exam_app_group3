@@ -31,6 +31,10 @@ import '../../features/auth/domain/usecases/sign_in_usecase.dart' as _i259;
 import '../../features/auth/domain/usecases/sign_up_usecase.dart' as _i860;
 import '../../features/auth/domain/usecases/vserify_reset_code.dart' as _i244;
 import '../../features/auth/presentation/cubit/auth_view_model.dart' as _i745;
+import '../../features/exams/api/data_source/remote/remote_data_source.dart'
+    as _i928;
+import '../../features/exams/data/repo/exam_repo_impl.dart' as _i639;
+import '../../features/exams/domain/repo/exam_repo.dart' as _i356;
 import '../dio/dio_module.dart' as _i977;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -42,6 +46,11 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
     gh.lazySingleton<_i1001.TokenStorage>(() => _i1001.TokenStorage());
+    gh.lazySingleton<_i356.ExamRepo>(
+      () => _i639.ExamRepoImpl(
+        examRemoteDataSource: gh<_i928.ExamRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i388.AuthInterceptor>(
       () => _i388.AuthInterceptor(gh<_i1001.TokenStorage>()),
     );
