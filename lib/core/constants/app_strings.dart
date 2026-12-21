@@ -72,6 +72,33 @@ class AppStrings {
   static const String creatingAccountInTheBackground = 'Creating account in the background...';
   static const String rememberMe = 'Remember me';
   static const String home = 'Home';
+  static const String subjectQuery = 'subject';
+  static const String examId = 'examId';
+  static const String explore = 'Explore';
+  static const String results = 'Results';
+  static const String profile = 'Profile';
+  static const String survey = 'Survey';
+  static const String search = 'Search';
+  static const String browseBySubject = 'Browse by subject';
+  static const String subjectError = 'No subjects available';
+  static const String subjectId = "subjectId";
+  static const String subjectName = "subjectName";
+  static const String subjectImage = "subjectImage";
+  static const String questions = "questions";
+  static const String minutes = "minutes";
+  static const String examError = 'No Exams available';
+
+
+  static const String duration = 'duration';
+  static const String numberOfQuestions = 'numberOfQuestions';
+  static const String title = 'title';
+  static const String id = 'id';
+
+  static const String instructions = 'Instructions';
+  static const String instructionsDesc = 'Lorem ipsum dolor sit amet consectetur.';
+  static const String start = 'Start';
+  
+
 
 
 
