@@ -1,3 +1,5 @@
+import 'package:exam_app/features/exams/api/api_client/api_keys.dart';
+
 class AppEndpoints {
   AppEndpoints._();
 
@@ -17,6 +19,8 @@ class AppEndpoints {
 
 
   //exams
-  static const String getExamById = 'exams/';
+  static const String getExamById = '/exams/{id}';
+  static const String getAllQuestionsOnExam = 'questions';
+  static const String checkQuestions = 'questions/check';
 
 }
