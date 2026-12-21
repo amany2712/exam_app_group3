@@ -6,7 +6,6 @@ Future<BaseResponse<T>> safeCall<T>(
 ) async {
   try {
     final response = await apiCall();
-
     return SuccessBaseResponse<T>(
       data: response,
     );

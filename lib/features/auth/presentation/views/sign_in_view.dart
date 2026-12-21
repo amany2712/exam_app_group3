@@ -1,15 +1,11 @@
-import 'dart:developer';
-
 import 'package:exam_app/config/di/di.dart';
-import 'package:exam_app/config/go_router/route_configuration.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/sign_in_request.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_view_model.dart';
-import 'package:exam_app/features/auth/presentation/views/forget_password_view.dart';
-import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
 import 'package:exam_app/features/auth/presentation/widgets/auth_footer.dart';
 import 'package:exam_app/features/auth/presentation/widgets/custom_auth_button.dart';
 import 'package:exam_app/features/auth/presentation/widgets/custom_text_field.dart';
@@ -18,9 +14,11 @@ import 'package:exam_app/features/home/presentation/views/home_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+// TODO: تأكد من مسارات الـ imports دي حسب مشروعك
+// import '.../custom_auth_button.dart';
+// import '.../auth_footer.dart';
 
 class SignInView extends StatelessWidget {
-
   const SignInView({super.key});
 
   @override
@@ -80,29 +78,22 @@ class _SignInBodyState extends State<_SignInBody> {
       listenWhen: (previous, current) =>
       previous.authState != current.authState,
       listener: (context, state) {
-        final s = state.authState;
+        final authState = state.authState;
 
-        if (s.isLoading) {
+        if (authState.errMsg != null &&
+            authState.errMsg!.isNotEmpty) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              const SnackBar(content: Text(AppStrings.loggingInTheBackground)),
-            );
-        } else if (s.errMsg != null) {
-          // Wrong credentials / network problem: stay and let them retry.
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(
-              content: Text(
-                '${s.errMsg}\n ${AppStrings.pleaseCheckYourData}',
+              SnackBar(
+                content: Text(authState.errMsg!),
+                backgroundColor: AppColors.primaryColor,
               ),
-            ));
-        } else if (s.data != null) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(content: Text(AppStrings.loggedInSuccessfully)),
             );
+          return;
+        }
+
+        if (authState.data != null) {
           // Token already saved by the view model -> safe to go Home.
           context.go(HomeView.routePath);
         }
@@ -122,7 +113,10 @@ class _SignInBodyState extends State<_SignInBody> {
                 if (context.canPop()) context.pop();
               },
             ),
-            title: const Text(AppStrings.loginButton, style: TextStyle(fontSize: 16)),
+            title: const Text(
+              AppStrings.loginButton,
+              style: TextStyle(fontSize: 16),
+            ),
           ),
           body: SafeArea(
             child: SingleChildScrollView(
@@ -139,13 +133,13 @@ class _SignInBodyState extends State<_SignInBody> {
                       label: AppStrings.emailLabel,
                       hint: AppStrings.emailHint,
                       keyboardType: TextInputType.emailAddress,
-                      validator: Validators.email, // "This Email is not valid"
+                      validator: Validators.email,
                     ),
                     gap,
                     CustomTextField(
                       controller: _password,
                       label: AppStrings.passwordLabel,
-                      hint: AppStrings.passwordHint, // was passwordLabel
+                      hint: AppStrings.passwordHint,
                       isPassword: true,
                       textInputAction: TextInputAction.done,
                       validator: _passwordValidator,
@@ -166,20 +160,18 @@ class _SignInBodyState extends State<_SignInBody> {
                               materialTapTargetSize:
                               MaterialTapTargetSize.shrinkWrap,
                               activeColor: AppColors.primaryColor,
-                              onChanged: (v) =>
-                              _rememberMe.value = v ?? false,
+                              onChanged: (v) => _rememberMe.value = v ?? false,
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Text(AppStrings.rememberMe,
-                            style: TextStyle(fontSize: 12)),
+                        const Text(
+                          AppStrings.rememberMe,
+                          style: TextStyle(fontSize: 12),
+                        ),
                         const Spacer(),
                         GestureDetector(
-                          onTap: () {
-                            // TODO: context.push(ForgetPasswordView.routePath);
-                            context.push(AppRoutes.forgetPassword);
-                          },
+                          onTap: () => context.push(AppRoutes.forgetPassword),
                           child: const Text(
                             AppStrings.forgetPassword,
                             style: TextStyle(
@@ -205,7 +197,7 @@ class _SignInBodyState extends State<_SignInBody> {
                     const SizedBox(height: 12),
                     AuthFooter(
                       message: AppStrings.doNotHaveAccount,
-                      actionText: AppStrings.doNotHaveAccount,
+                      actionText: AppStrings.createAccount,
                       onPressed: () => context.push(AppRoutes.signUp),
                     ),
                   ],

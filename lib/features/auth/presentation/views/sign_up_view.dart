@@ -1,11 +1,10 @@
 import 'package:exam_app/config/di/di.dart';
-import 'package:exam_app/config/go_router/route_configuration.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/features/auth/domain/request_params_class/sign_up_request.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_event.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:exam_app/features/auth/presentation/cubit/auth_view_model.dart';
-import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/widgets/auth_footer.dart';
 import 'package:exam_app/features/auth/presentation/widgets/custom_auth_button.dart';
 import 'package:exam_app/features/auth/presentation/widgets/custom_text_field.dart';
@@ -15,8 +14,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SignUpView extends StatelessWidget {
-   static const routePath = "/sign_up";
-   static const routeName = "sign_up";
+  // static const routePath = "/sign_up";
+ static const routeName = "sign_up";
 
   const   SignUpView({super.key});
 
@@ -102,23 +101,21 @@ class _SignUpBodyState extends State<_SignUpBody> {
       listenWhen: (previous, current) =>
       previous.authState != current.authState,
       listener: (context, state) {
-        final s = state.authState;
-        if (s.isLoading) {
+        final authState = state.authState;
+
+        if (authState.errMsg != null &&
+            authState.errMsg!.isNotEmpty) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              const SnackBar(content: Text(AppStrings.creatingAccountInTheBackground)),
+              SnackBar(
+                content: Text(authState.errMsg!),
+                backgroundColor: Colors.red,
+              ),
             );
-        } else if (s.errMsg != null) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(s.errMsg!)));
-        } else if (s.data != null) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(content: Text(AppStrings.accountCreatedSuccessfully)),
-            );
+          return;
+        }
+         if (authState.data != null) {
           // Sign up does not create a session: send the user to Login.
           context.go(AppRoutes.signIn);
         }

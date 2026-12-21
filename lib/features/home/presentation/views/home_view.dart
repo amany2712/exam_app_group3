@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/config/go_router/route_configuration.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/storage/token_storage.dart';
@@ -30,7 +31,9 @@ class HomeView extends StatelessWidget {
             onPressed: () async {
               // Forget the session (memory + saved token), then back to Login.
               await getIt<TokenStorage>().clear();
-              if (context.mounted) context.go(AppRoutes.signIn);
+              if (context.mounted) {
+                context.go(AppRoutes.signIn);
+              }
             },
           ),
         ],
