@@ -11,7 +11,7 @@ abstract interface class ExamRemoteDataSource {
   Future<BaseResponse<GetExamByIdResponse>> getExamByID(ExamRequestParams<String> params);
 
   //take exam id and token
-  Future<BaseResponse<GetAllQuestionsOnExamResponse>> getAllQuestionsOnExamBy(ExamRequestParams<String> params);
+  Future<BaseResponse<GetAllQuestionsOnExamResponse>> getAllQuestionsOnExam(ExamRequestParams<String> params);
 
   //take list of questions and answers an token
   Future<BaseResponse<CheckQuestionsResponse>> checkQuestions(ExamRequestParams params);

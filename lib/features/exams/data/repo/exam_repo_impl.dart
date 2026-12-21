@@ -34,10 +34,10 @@ class ExamRepoImpl implements ExamRepo {
   }
 
   @override
-  Future<BaseResponse<GetAllQuestionsOnExamEntity>> getAllQuestionsOnExamBy({
+  Future<BaseResponse<GetAllQuestionsOnExamEntity>> getAllQuestionsOnExam({
     required ExamRequestParams<String> params,
   }) async {
-    final response = await _examRemoteDataSource.getAllQuestionsOnExamBy(
+    final response = await _examRemoteDataSource.getAllQuestionsOnExam(
       params,
     );
     switch (response) {

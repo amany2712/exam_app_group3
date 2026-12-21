@@ -28,7 +28,7 @@ abstract class ExamsApiClient {
 
   //get all questions on exam
   @GET(AppEndpoints.getAllQuestionsOnExam)
-  Future<GetAllQuestionsOnExamResponse> getAllQuestionsOnExamByApi(
+  Future<GetAllQuestionsOnExamResponse> getAllQuestionsOnExamApi(
       @Query(ApiKeys.examKey) String examId,
       @Header(ApiKeys.tokenKey) String token,
       );

@@ -9,7 +9,7 @@ abstract class ExamRepo {
   Future<BaseResponse<GetExamByIdEntity>> getExamByID({
     required ExamRequestParams<String> params,
   });
-  Future<BaseResponse<GetAllQuestionsOnExamEntity>> getAllQuestionsOnExamBy({
+  Future<BaseResponse<GetAllQuestionsOnExamEntity>> getAllQuestionsOnExam({
     required ExamRequestParams <String> params,
   });
   Future<BaseResponse<CheckQuestionsEntity>> checkQuestions({
