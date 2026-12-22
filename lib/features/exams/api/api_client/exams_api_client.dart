@@ -23,20 +23,20 @@ abstract class ExamsApiClient {
   @GET(AppEndpoints.getExamById)
   Future<GetExamByIdResponse> getExamByIDApi(
       @Path(ApiKeys.examKey) String examId,
-      @Header(ApiKeys.tokenKey) String token,
+      //@Header(ApiKeys.tokenKey) String token,
       );
 
   //get all questions on exam
   @GET(AppEndpoints.getAllQuestionsOnExam)
   Future<GetAllQuestionsOnExamResponse> getAllQuestionsOnExamApi(
       @Query(ApiKeys.examKey) String examId,
-      @Header(ApiKeys.tokenKey) String token,
+     // @Header(ApiKeys.tokenKey) String token,
       );
 
   //check Questions
   @POST(AppEndpoints.checkQuestions)
   Future<CheckQuestionsResponse> checkQuestionsApi(
       @Body() CheckQuestionsRequest request,
-      @Header(ApiKeys.tokenKey) String token,
+     // @Header(ApiKeys.tokenKey) String token,
       );
 }

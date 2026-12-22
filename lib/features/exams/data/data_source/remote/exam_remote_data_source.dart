@@ -4,16 +4,17 @@ import 'package:exam_app/config/base_response/base_response.dart';
 import 'package:exam_app/features/exams/data/models/check_questions_response.dart';
 import 'package:exam_app/features/exams/data/models/get_all_questions_on_exam_response.dart';
 import 'package:exam_app/features/exams/data/models/get_exam_by_id_response.dart';
-import 'package:exam_app/features/exams/data/request_params_class/request_params.dart';
+import 'package:exam_app/features/exams/data/request_params_class/check_questions_request..dart';
+
 
 abstract interface class ExamRemoteDataSource {
   //take exam id and token
-  Future<BaseResponse<GetExamByIdResponse>> getExamByID(ExamRequestParams<String> params);
+  Future<BaseResponse<GetExamByIdResponse>> getExamByID(String params);
 
   //take exam id and token
-  Future<BaseResponse<GetAllQuestionsOnExamResponse>> getAllQuestionsOnExam(ExamRequestParams<String> params);
+  Future<BaseResponse<GetAllQuestionsOnExamResponse>> getAllQuestionsOnExam(String params);
 
   //take list of questions and answers an token
-  Future<BaseResponse<CheckQuestionsResponse>> checkQuestions(ExamRequestParams params);
+  Future<BaseResponse<CheckQuestionsResponse>> checkQuestions(CheckQuestionsRequest params);
 
 }

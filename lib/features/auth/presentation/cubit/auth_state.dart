@@ -9,19 +9,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'auth_state.freezed.dart';
 
-// @freezed
-// abstract class AuthState with _$AuthState {
-//   const factory AuthState({
-//     required BaseState<AuthEntity> authState,
-//   }) = _AuthState;
-//   factory AuthState.initial() => AuthState(
-//     authState: BaseState<AuthEntity>(
-//       isLoading: false,
-//       errMsg: null,
-//       data: null,
-//     ),
-//   );
-// }
 
 @freezed
 abstract class AuthState with _$AuthState {

@@ -31,10 +31,18 @@ import '../../features/auth/domain/usecases/sign_in_usecase.dart' as _i259;
 import '../../features/auth/domain/usecases/sign_up_usecase.dart' as _i860;
 import '../../features/auth/domain/usecases/vserify_reset_code.dart' as _i244;
 import '../../features/auth/presentation/cubit/auth_view_model.dart' as _i745;
-import '../../features/exams/api/data_source/remote/remote_data_source.dart'
-    as _i928;
+import '../../features/exams/api/api_client/exams_api_client.dart' as _i188;
+import '../../features/exams/api/data_source/remote/exam_remote_data_source_impl.dart'
+    as _i1070;
+import '../../features/exams/data/data_source/remote/exam_remote_data_source.dart'
+    as _i69;
 import '../../features/exams/data/repo/exam_repo_impl.dart' as _i639;
 import '../../features/exams/domain/repo/exam_repo.dart' as _i356;
+import '../../features/exams/domain/usecases/check_questions.dart' as _i590;
+import '../../features/exams/domain/usecases/get_all_questions_on_exam.dart'
+    as _i525;
+import '../../features/exams/domain/usecases/get_exam_by_id.dart' as _i6;
+import '../../features/exams/presentation/cubit/exam_view_model.dart' as _i686;
 import '../../features/home/subjects/api/api_client/home_api_client.dart'
     as _i29;
 import '../../features/home/subjects/api/data_sources/remote_data_source_impl.dart'
@@ -62,16 +70,37 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
     gh.lazySingleton<_i1001.TokenStorage>(() => _i1001.TokenStorage());
-    gh.lazySingleton<_i356.ExamRepo>(
-      () => _i639.ExamRepoImpl(
-        examRemoteDataSource: gh<_i928.ExamRemoteDataSource>(),
-      ),
-    );
     gh.lazySingleton<_i388.AuthInterceptor>(
       () => _i388.AuthInterceptor(gh<_i1001.TokenStorage>()),
     );
+    gh.factory<_i69.ExamRemoteDataSource>(
+      () => _i1070.ExamRemoteDataSourceImpl(
+        apiClient: gh<_i188.ExamsApiClient>(),
+      ),
+    );
+    gh.lazySingleton<_i356.ExamRepo>(
+      () => _i639.ExamRepoImpl(
+        examRemoteDataSource: gh<_i69.ExamRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i361.Dio>(
       () => dioModule.provideDio(gh<_i388.AuthInterceptor>()),
+    );
+    gh.factory<_i590.CheckQuestionsUseCase>(
+      () => _i590.CheckQuestionsUseCase(repo: gh<_i356.ExamRepo>()),
+    );
+    gh.factory<_i525.GetAllQuestionsOnExamUseCase>(
+      () => _i525.GetAllQuestionsOnExamUseCase(repo: gh<_i356.ExamRepo>()),
+    );
+    gh.factory<_i6.GetExamByIdUseCase>(
+      () => _i6.GetExamByIdUseCase(repo: gh<_i356.ExamRepo>()),
+    );
+    gh.factory<_i686.ExamViewModel>(
+      () => _i686.ExamViewModel(
+        gh<_i6.GetExamByIdUseCase>(),
+        gh<_i525.GetAllQuestionsOnExamUseCase>(),
+        gh<_i590.CheckQuestionsUseCase>(),
+      ),
     );
     gh.lazySingleton<_i658.AuthApiClient>(
       () => _i658.AuthApiClient(gh<_i361.Dio>()),

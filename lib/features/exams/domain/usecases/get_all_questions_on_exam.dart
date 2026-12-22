@@ -5,13 +5,13 @@ import 'package:exam_app/features/exams/domain/repo/exam_repo.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class GetAllQuestionsOnExam {
+class GetAllQuestionsOnExamUseCase {
   ExamRepo _repo;
 
-  GetAllQuestionsOnExam({required this._repo});
+  GetAllQuestionsOnExamUseCase({required this._repo});
 
-  Future<BaseResponse<GetAllQuestionsOnExamEntity>> getAllQuestionsOnExamCall(ExamRequestParams <String> params) async{
-    return _repo.getAllQuestionsOnExam(params: params);
+  Future<BaseResponse<GetAllQuestionsOnExamEntity>> getAllQuestionsOnExamCall(String examId) async{
+    return _repo.getAllQuestionsOnExam(examId: examId);
   }
 
 }

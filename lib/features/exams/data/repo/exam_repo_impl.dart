@@ -1,10 +1,9 @@
 import 'package:exam_app/config/base_response/base_response.dart';
-import 'package:exam_app/features/exams/api/data_source/remote/remote_data_source.dart';
+import 'package:exam_app/features/exams/data/data_source/remote/exam_remote_data_source.dart';
 import 'package:exam_app/features/exams/data/models/check_questions_response.dart';
 import 'package:exam_app/features/exams/data/models/get_all_questions_on_exam_response.dart';
 import 'package:exam_app/features/exams/data/models/get_exam_by_id_response.dart';
 import 'package:exam_app/features/exams/data/request_params_class/check_questions_request..dart';
-import 'package:exam_app/features/exams/data/request_params_class/request_params.dart';
 import 'package:exam_app/features/exams/domain/entities/check_questions_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/get_all_questions_on_exam_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/get_exam_by_id_entity.dart';
@@ -19,9 +18,9 @@ class ExamRepoImpl implements ExamRepo {
 
   @override
   Future<BaseResponse<GetExamByIdEntity>> getExamByID({
-    required ExamRequestParams<String> params,
+    required String examId,
   }) async {
-    final response = await _examRemoteDataSource.getExamByID(params);
+    final response = await _examRemoteDataSource.getExamByID(examId);
 
     switch (response) {
       case SuccessBaseResponse<GetExamByIdResponse>():
@@ -35,10 +34,10 @@ class ExamRepoImpl implements ExamRepo {
 
   @override
   Future<BaseResponse<GetAllQuestionsOnExamEntity>> getAllQuestionsOnExam({
-    required ExamRequestParams<String> params,
+    required String examId,
   }) async {
     final response = await _examRemoteDataSource.getAllQuestionsOnExam(
-      params,
+      examId,
     );
     switch (response) {
       case SuccessBaseResponse<GetAllQuestionsOnExamResponse>():
@@ -52,7 +51,7 @@ class ExamRepoImpl implements ExamRepo {
 
   @override
   Future<BaseResponse<CheckQuestionsEntity>> checkQuestions({
-    required ExamRequestParams<CheckQuestionsRequest> params,
+    required CheckQuestionsRequest params,
   }) async {
     final response = await _examRemoteDataSource.checkQuestions(
       params,
