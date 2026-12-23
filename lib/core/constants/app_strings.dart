@@ -97,15 +97,13 @@ class AppStrings {
   static const String instructions = 'Instructions';
   static const String instructionsDesc = 'Lorem ipsum dolor sit amet consectetur.';
   static const String start = 'Start';
-  
-
-
-
 
   static const String createAccount = "Create an account";
 
   static const String welcomeText = 'Welcome to\nExam App';
 
+  static const String questionText = 'Question';
+  static const String ofText = 'of';
 
 
 
