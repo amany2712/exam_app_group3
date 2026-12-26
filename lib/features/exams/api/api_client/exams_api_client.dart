@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:exam_app/core/constants/app_endpoints.dart';
-import 'package:exam_app/features/auth/data/models/auth_api_response.dart';
 import 'package:exam_app/features/exams/api/api_client/api_keys.dart';
 import 'package:exam_app/features/exams/data/models/check_questions_response.dart';
 import 'package:exam_app/features/exams/data/models/get_all_questions_on_exam_response.dart';
@@ -12,7 +11,7 @@ import 'package:retrofit/http.dart';
 
 
 part 'exams_api_client.g.dart';
-
+@injectable
 @RestApi()
 abstract class ExamsApiClient {
   @factoryMethod
@@ -22,7 +21,7 @@ abstract class ExamsApiClient {
   //take the id with the endpoint
   @GET(AppEndpoints.getExamById)
   Future<GetExamByIdResponse> getExamByIDApi(
-      @Path(ApiKeys.examKey) String examId,
+      @Path(ApiKeys.idKey) String examId,
       //@Header(ApiKeys.tokenKey) String token,
       );
 

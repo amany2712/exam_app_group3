@@ -4,7 +4,7 @@ import 'package:exam_app/features/exams/domain/entities/check_questions_entity.d
 import 'package:exam_app/features/exams/domain/entities/get_all_questions_on_exam_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/get_exam_by_id_entity.dart';
 
-abstract class ExamRepo {
+abstract interface class ExamRepo {
   Future<BaseResponse<GetExamByIdEntity>> getExamByID({
     required String examId,
   });

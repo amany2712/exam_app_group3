@@ -1,46 +1,57 @@
 import 'package:exam_app/core/theme/app_colors.dart';
-import 'package:exam_app/features/exams/presentation/style/exam_text_styles.dart';
+import 'package:exam_app/core/theme/app_text_theme.dart';
+import 'package:exam_app/features/exams/domain/entities/get_all_questions_on_exam_entity.dart';
 import 'package:flutter/material.dart';
 
 enum SelectionMode { single, multiple }
 
-/// Answer list for both question types. The parent owns the selection.
+// Question with its answers. The parent owns the selection.
 class ChooseAnswerWidget extends StatelessWidget {
   const ChooseAnswerWidget({
     super.key,
+    required this.question,
     required this.options,
     required this.selected,
     required this.onChanged,
     this.mode = SelectionMode.single,
   });
 
-  final List<String> options;
-  final Set<int> selected; // indexes of the chosen options
-  final ValueChanged<Set<int>> onChanged;
+  final String question;
+  final List<AnswerEntity> options;
+  final Set<String> selected;
+  final ValueChanged<Set<String>> onChanged;
   final SelectionMode mode;
 
-  void _select(int index) {
+  void _select(String answerKey) {
     if (mode == SelectionMode.single) {
-      onChanged({index});
+      onChanged({answerKey});
       return;
     }
-    final next = Set<int>.of(selected);
-    if (!next.remove(index)) next.add(index);
+
+    final next = Set<String>.of(selected);
+
+    if (!next.remove(answerKey)) {
+      next.add(answerKey);
+    }
+
     onChanged(next);
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < options.length; i++)
+        Text(question, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 20),
+        for (final option in options)
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: _AnswerTile(
-              label: options[i],
-              isSelected: selected.contains(i),
+              label: option.answer,
+              isSelected: selected.contains(option.key),
               mode: mode,
-              onTap: () => _select(i),
+              onTap: () => _select(option.key),
             ),
           ),
       ],
@@ -76,7 +87,9 @@ class _AnswerTile extends StatelessWidget {
       checked: isSelected,
       inMutuallyExclusiveGroup: mode == SelectionMode.single,
       child: Material(
-        color: isSelected ? AppColors.primaryColor : AppColors.whiteColor,
+        color: isSelected
+            ? AppColors.primaryColor.withValues(alpha: 0.1)
+            : AppColors.whiteColor,
         borderRadius: BorderRadius.circular(8),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -88,7 +101,7 @@ class _AnswerTile extends StatelessWidget {
                 Icon(_icon, size: 22, color: AppColors.primaryColor),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: Text(label, style: ExamTextStyles.option),
+                  child: Text(label, style: AppTextTheme.option),
                 ),
               ],
             ),

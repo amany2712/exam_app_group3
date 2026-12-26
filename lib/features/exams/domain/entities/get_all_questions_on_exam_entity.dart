@@ -11,6 +11,8 @@ class GetAllQuestionsOnExamEntity extends Equatable {
 
   @override
   List<Object?> get props => [message, questions];
+
+  bool get isEmpty => questions.isEmpty;
 }
 
 class QuestionEntity extends Equatable {
@@ -45,6 +47,8 @@ class QuestionEntity extends Equatable {
     exam,
     createdAt,
   ];
+
+
 }
 
 class AnswerEntity extends Equatable {

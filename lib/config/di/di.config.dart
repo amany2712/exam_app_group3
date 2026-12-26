@@ -73,47 +73,34 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i388.AuthInterceptor>(
       () => _i388.AuthInterceptor(gh<_i1001.TokenStorage>()),
     );
-    gh.factory<_i69.ExamRemoteDataSource>(
-      () => _i1070.ExamRemoteDataSourceImpl(
-        apiClient: gh<_i188.ExamsApiClient>(),
-      ),
-    );
-    gh.lazySingleton<_i356.ExamRepo>(
-      () => _i639.ExamRepoImpl(
-        examRemoteDataSource: gh<_i69.ExamRemoteDataSource>(),
-      ),
-    );
     gh.lazySingleton<_i361.Dio>(
       () => dioModule.provideDio(gh<_i388.AuthInterceptor>()),
-    );
-    gh.factory<_i590.CheckQuestionsUseCase>(
-      () => _i590.CheckQuestionsUseCase(repo: gh<_i356.ExamRepo>()),
-    );
-    gh.factory<_i525.GetAllQuestionsOnExamUseCase>(
-      () => _i525.GetAllQuestionsOnExamUseCase(repo: gh<_i356.ExamRepo>()),
-    );
-    gh.factory<_i6.GetExamByIdUseCase>(
-      () => _i6.GetExamByIdUseCase(repo: gh<_i356.ExamRepo>()),
-    );
-    gh.factory<_i686.ExamViewModel>(
-      () => _i686.ExamViewModel(
-        gh<_i6.GetExamByIdUseCase>(),
-        gh<_i525.GetAllQuestionsOnExamUseCase>(),
-        gh<_i590.CheckQuestionsUseCase>(),
-      ),
     );
     gh.lazySingleton<_i658.AuthApiClient>(
       () => _i658.AuthApiClient(gh<_i361.Dio>()),
     );
+    gh.factory<_i188.ExamsApiClient>(
+      () => _i188.ExamsApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i29.HomeApiClient>(() => _i29.HomeApiClient(gh<_i361.Dio>()));
     gh.factory<_i113.RemoteDataSource>(
       () => _i721.RemoteDataSourceImpl(homeApiClient: gh<_i29.HomeApiClient>()),
+    );
+    gh.factory<_i69.ExamRemoteDataSource>(
+      () => _i1070.ExamRemoteDataSourceImpl(
+        apiClient: gh<_i188.ExamsApiClient>(),
+      ),
     );
     gh.factory<_i432.AuthRemoteDataSource>(
       () => _i405.AuthRemoteDataSourceImpl(gh<_i658.AuthApiClient>()),
     );
     gh.factory<_i235.HomeRepo>(
       () => _i277.HomeRepoImpl(remoteDataSource: gh<_i113.RemoteDataSource>()),
+    );
+    gh.lazySingleton<_i356.ExamRepo>(
+      () => _i639.ExamRepoImpl(
+        examRemoteDataSource: gh<_i69.ExamRemoteDataSource>(),
+      ),
     );
     gh.factory<_i927.GetAllExamsUsecase>(
       () => _i927.GetAllExamsUsecase(homeRepo: gh<_i235.HomeRepo>()),
@@ -132,6 +119,22 @@ extension GetItInjectableX on _i174.GetIt {
         getAllSubjectsUsecase: gh<_i518.GetAllSubjectsUsecase>(),
         getAllExamsUsecase: gh<_i927.GetAllExamsUsecase>(),
         getExamDetailsUseCase: gh<_i500.GetExamDetailsUseCase>(),
+      ),
+    );
+    gh.factory<_i590.CheckQuestionsUseCase>(
+      () => _i590.CheckQuestionsUseCase(repo: gh<_i356.ExamRepo>()),
+    );
+    gh.factory<_i525.GetAllQuestionsOnExamUseCase>(
+      () => _i525.GetAllQuestionsOnExamUseCase(repo: gh<_i356.ExamRepo>()),
+    );
+    gh.factory<_i6.GetExamByIdUseCase>(
+      () => _i6.GetExamByIdUseCase(repo: gh<_i356.ExamRepo>()),
+    );
+    gh.factory<_i686.ExamViewModel>(
+      () => _i686.ExamViewModel(
+        gh<_i6.GetExamByIdUseCase>(),
+        gh<_i525.GetAllQuestionsOnExamUseCase>(),
+        gh<_i590.CheckQuestionsUseCase>(),
       ),
     );
     gh.factory<_i948.ForgetPasswordUsecase>(

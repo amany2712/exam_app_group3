@@ -1,6 +1,6 @@
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
-import 'package:exam_app/features/exams/presentation/style/exam_text_styles.dart';
+import 'package:exam_app/core/theme/app_text_theme.dart';
 import 'package:flutter/material.dart';
 
 
@@ -25,7 +25,7 @@ class QuestionProgress extends StatelessWidget {
         Text(
           '${AppStrings.questionText } $current ${AppStrings.ofText} $total',
           textAlign: TextAlign.center,
-          style: ExamTextStyles.questionNumber,
+          style: AppTextTheme.questionNumber,
         ),
         const SizedBox(height: 8),
         ClipRRect(

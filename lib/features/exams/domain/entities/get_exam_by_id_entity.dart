@@ -42,4 +42,6 @@ class ExamEntity extends Equatable {
     active,
     createdAt,
   ];
+
+  bool get isEmpty => id.isEmpty || numberOfQuestions == 0;
 }

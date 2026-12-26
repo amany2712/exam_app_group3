@@ -7,10 +7,11 @@ import 'package:flutter_countdown_timer/flutter_countdown_timer.dart';
 
 // Countdown shown as mm.ss
 class ExamTimer extends StatefulWidget {
-  const ExamTimer({super.key, required this.duration, this.onFinished});
+  const ExamTimer({super.key, required this.duration, this.onFinished, this.onTick,});
 
   final Duration duration; // read once, when the timer first appears
   final VoidCallback? onFinished;
+  final ValueChanged<int>? onTick; // to count the time
 
   @override
   State<ExamTimer> createState() => _ExamTimerState();
@@ -25,7 +26,10 @@ class _ExamTimerState extends State<ExamTimer> {
     // Created once, so rebuilding the screen does not restart the countdown.
     _controller = CountdownTimerController(
       endTime: DateTime.now().add(widget.duration).millisecondsSinceEpoch,
-      onEnd: () => widget.onFinished?.call(),
+      onEnd: () {
+        if (!mounted) return;
+        widget.onFinished?.call();
+      },
     );
   }
 
@@ -55,31 +59,53 @@ class _ExamTimerState extends State<ExamTimer> {
     return remaining.inSeconds * 2 <= widget.duration.inSeconds;
   }
 
+  //count time to api
+  int _elapsedSeconds(CurrentRemainingTime? time) {
+    final remaining = Duration(
+      days: time?.days ?? 0,
+      hours: time?.hours ?? 0,
+      minutes: time?.min ?? 0,
+      seconds: time?.sec ?? 0,
+    );
+
+    final elapsed = widget.duration.inSeconds - remaining.inSeconds;
+
+    return elapsed.clamp(0, widget.duration.inSeconds).toInt();
+  }
+
   @override
   Widget build(BuildContext context) {
     return CountdownTimer(
       controller: _controller,
-      widgetBuilder: (_, CurrentRemainingTime? time) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          //const Text('⏰', style: TextStyle(fontSize: 18)),
-          ImageIcon(
-            AssetImage(ImagesPath.alarmIconPath),
-            size: 18,
-          ),
-          const SizedBox(width: 6),
-          Text(
-            _format(time),
-            style: TextStyle(
-              fontSize: 18,
-              color: _isHalfTime(time)
-                  ? AppColors.txRedColor
-                  : AppColors.timeGreenColor,
-              fontFeatures: const [FontFeature.tabularFigures()],
+      widgetBuilder: (_, CurrentRemainingTime? time) {
+        final elapsed = _elapsedSeconds(time);
+
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          widget.onTick?.call(elapsed);
+        });
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ImageIcon(
+              AssetImage(ImagesPath.alarmIconPath),
+              size: 18,
             ),
-          ),
-        ],
-      ),
+            const SizedBox(width: 6),
+            Text(
+              _format(time),
+              style: TextStyle(
+                fontSize: 18,
+                color: _isHalfTime(time)
+                    ? AppColors.txRedColor
+                    : AppColors.timeGreenColor,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
+        );
+      }
+
     );
   }
 }

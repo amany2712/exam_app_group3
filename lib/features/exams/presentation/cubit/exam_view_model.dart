@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:exam_app/config/base_response/base_response.dart';
+import 'package:exam_app/features/exams/data/request_params_class/check_questions_request..dart';
 import 'package:exam_app/features/exams/domain/entities/check_questions_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/get_all_questions_on_exam_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/get_exam_by_id_entity.dart';
@@ -18,11 +19,22 @@ class ExamViewModel extends Cubit<ExamState> {
   final GetAllQuestionsOnExamUseCase _getAllQuestionsOnExamUseCase;
   final CheckQuestionsUseCase _checkQuestionsUseCase;
 
+
+
   ExamViewModel(
       this._getExamByIdUseCase,
       this._getAllQuestionsOnExamUseCase,
       this._checkQuestionsUseCase
       ):super(ExamState());
+
+  int elapsedSeconds = 0;
+
+  void updateElapsedTime(int seconds) {
+    elapsedSeconds = seconds;
+  }
+
+  //all answers
+
 
 // ================= EVENTS =================
   void doEvent (ExamEvent examEvent){
@@ -32,7 +44,13 @@ class ExamViewModel extends Cubit<ExamState> {
       case GetAllQuestionsEvent():
         _getAllQuestionsOnExam(examEvent);
       case CheckQuestionsEvent():
-        _CheckQuestions(examEvent);
+        _checkQuestions(examEvent);
+      case NextQuestionEvent():
+        _nextQuestion();
+      case PreviousQuestionEvent():
+        _previousQuestion();
+      case SelectAnswerEvent():
+        _selectAnswer(examEvent);
     }
   }
 
@@ -50,7 +68,6 @@ class ExamViewModel extends Cubit<ExamState> {
     );
     switch (result){
       case SuccessBaseResponse<GetExamByIdEntity>():
-        log("--------------:suc ");
         emit(
           state.copyWith(
             getExamByIdState: state.getExamByIdState.copyWith(
@@ -112,7 +129,7 @@ class ExamViewModel extends Cubit<ExamState> {
 
 
   // ================= CHECK QUESTIONS =================
-  Future<void> _CheckQuestions(CheckQuestionsEvent event) async{
+  Future<void> _checkQuestions(CheckQuestionsEvent event) async{
     emit(
       state.copyWith(
         checkQuestionsState: state.checkQuestionsState.copyWith(
@@ -147,4 +164,61 @@ class ExamViewModel extends Cubit<ExamState> {
 
   }
 
+  // ================= SELECT ANSWER =================
+  void _selectAnswer(SelectAnswerEvent event) {
+    final updatedAnswers = Map<String, Set<String>>.from(
+      state.selectedAnswers,
+    );
+
+    updatedAnswers[event.questionId] = event.answers;
+
+    emit(
+      state.copyWith(selectedAnswers: updatedAnswers),
+    );
+  }
+
+  // ================= NEXT QUESTION =================
+  void _nextQuestion() {
+    final questions =
+        state.getAllQuestionsOnExamState.data?.questions;
+
+    if (questions == null || questions.isEmpty) return;
+
+    if (state.currentQuestionIndex < questions.length - 1) {
+      emit(
+        state.copyWith(
+          currentQuestionIndex: state.currentQuestionIndex + 1,
+        ),
+      );
+    }
+  }
+
+  // ================= PREVIOUS QUESTION =================
+  void _previousQuestion() {
+    if (state.currentQuestionIndex > 0) {
+      emit(
+        state.copyWith(
+          currentQuestionIndex: state.currentQuestionIndex - 1,
+        ),
+      );
+    }
+  }
+
+  // ================= SUBMIT EXAM =================
+  void submitExam(int time) {
+    final List<QuestionAnswerRequest> answers =
+    state.selectedAnswers.entries.map((entry) {
+      return QuestionAnswerRequest(
+        questionId: entry.key,
+        correct: entry.value.join(','),
+      );
+    }).toList();
+
+    final request = CheckQuestionsRequest(
+      answers: answers,
+      time: time,
+    );
+print("=============== -------- ${request.answers.length}");
+    doEvent(CheckQuestionsEvent(request));
+  }
 }

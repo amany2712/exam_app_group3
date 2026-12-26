@@ -111,10 +111,14 @@ final GoRouter goRouter = GoRouter(
         );
       },
     ),
-    GoRoute(path: AppRoutes.examView,
-    builder: (context, state) {
-      final examId = state.extra as String;
-      return ExamView(examId: examId);
-        }),
+    //exam view
+    GoRoute(
+      path: AppRoutes.examView,
+      builder: (context, state) {
+        final examId = state.extra as String;
+        return ExamView(examId: examId);
+      },
+    ),
+    //score exam
   ],
 );

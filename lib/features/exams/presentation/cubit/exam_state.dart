@@ -18,6 +18,11 @@ abstract class ExamState with _$ExamState {
     @Default(BaseState<CheckQuestionsEntity>())
     BaseState<CheckQuestionsEntity> checkQuestionsState,
 
+    @Default(0)
+    int currentQuestionIndex,
+
+    @Default({})
+    Map<String, Set<String>> selectedAnswers,
 
   }) = _ExamState;
 }
