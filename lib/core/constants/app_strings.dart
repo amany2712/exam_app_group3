@@ -97,14 +97,23 @@ class AppStrings {
   static const String instructions = 'Instructions';
   static const String instructionsDesc = 'Lorem ipsum dolor sit amet consectetur.';
   static const String start = 'Start';
-  
-
-
-
 
   static const String createAccount = "Create an account";
 
   static const String welcomeText = 'Welcome to\nExam App';
+
+  static const String questionText = 'Question';
+  static const String ofText = 'of';
+
+  static const String tryAgainText = 'Try again';
+  static const String noDataFoundText = 'No data found';
+  static const String timeOutText = 'Time out !!';
+  static const String viewScoreText = 'View score';
+  static const String examText = 'Exam';
+  static const String backButtonText = 'Back';
+  static const String nextButtonText = 'Next';
+  static const String multiple = 'multiple';
+  static const String finish = 'Finish';
 
 
 

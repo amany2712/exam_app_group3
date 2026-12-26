@@ -9,4 +9,6 @@ class AppRoutes {
   static const profile = '/profile';
   static const exams = '/exams';
   static const examDetails = '/exam_details';
+  static const examView = '/exam_view';
+  static const scoreView = '/score_view';
 }

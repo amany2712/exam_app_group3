@@ -2,6 +2,8 @@ import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 
+//check on remember me => check on the token => home || sign in
+//
 /// Holds the auth token.
 ///  - always kept in memory for the current session (use it in a Dio
 ///    interceptor to authenticate requests);

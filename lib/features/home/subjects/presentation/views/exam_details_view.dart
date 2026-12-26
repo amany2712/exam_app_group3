@@ -1,4 +1,6 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
+import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/core/theme/app_text_theme.dart';
@@ -6,8 +8,8 @@ import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_even
 import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_state.dart';
 import 'package:exam_app/features/home/subjects/presentation/cubit/subjects_view_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ExamDetailsView extends StatelessWidget {
   final String subjectName;
@@ -59,9 +61,7 @@ class ExamDetailsView extends StatelessWidget {
                       subjectName,
                       style: AppTextTheme.headline1,
                       )
-                      
                     ],
-
                   ),
                   Text("$duration ${AppStrings.minutes}",
                   style: AppTextTheme.inputHint.copyWith(
@@ -143,8 +143,15 @@ class ExamDetailsView extends StatelessWidget {
                final examDetails = examDetailsState.data?.exam ??[];
                return ElevatedButton(
                 onPressed: () {
-                  //TODO: 
-                  //context.push(AppRoutes.exam)
+                  //navigate to exam view
+                  //TODO: change the exam id
+                  // log("======> ${examDetailsState.data}");
+                  //final examId = examDetailsState.data!.exam?.id;
+                  //examDetails.
+                  context.push(
+                    AppRoutes.examView,
+                    extra: "69d980147c82914570305df7",
+                  );
                 },
                  child: Text(AppStrings.start,
                  style: AppTextTheme.buttonText,)

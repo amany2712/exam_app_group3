@@ -10,13 +10,9 @@ import 'package:exam_app/features/auth/presentation/widgets/auth_footer.dart';
 import 'package:exam_app/features/auth/presentation/widgets/custom_auth_button.dart';
 import 'package:exam_app/features/auth/presentation/widgets/custom_text_field.dart';
 import 'package:exam_app/features/auth/presentation/widgets/validators.dart';
-import 'package:exam_app/features/home/subjects/presentation/views/home_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-// TODO: تأكد من مسارات الـ imports دي حسب مشروعك
-// import '.../custom_auth_button.dart';
-// import '.../auth_footer.dart';
 
 class SignInView extends StatelessWidget {
   const SignInView({super.key});
@@ -56,7 +52,7 @@ class _SignInBodyState extends State<_SignInBody> {
   String? _passwordValidator(String? v) =>
       (v == null || v.isEmpty) ? AppStrings.passwordIsRequired : null;
 
-  /// Drives the grey / blue button (no error text shown by this check).
+  // Drives the grey / blue button (no error text shown by this check).
   bool get _isFormValid =>
       Validators.email(_email.text) == null && _password.text.isNotEmpty;
 
