@@ -1,4 +1,4 @@
-import 'package:exam_app/features/exams/data/request_params_class/check_questions_request..dart';
+import 'package:exam_app/features/exams/data/request_params_class/check_questions_request.dart';
 
 sealed class ExamEvent {}
 

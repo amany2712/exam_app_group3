@@ -5,7 +5,7 @@ import 'package:exam_app/features/exams/data/data_source/remote/exam_remote_data
 import 'package:exam_app/features/exams/data/models/check_questions_response.dart';
 import 'package:exam_app/features/exams/data/models/get_all_questions_on_exam_response.dart';
 import 'package:exam_app/features/exams/data/models/get_exam_by_id_response.dart';
-import 'package:exam_app/features/exams/data/request_params_class/check_questions_request..dart';
+import 'package:exam_app/features/exams/data/request_params_class/check_questions_request.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: ExamRemoteDataSource)

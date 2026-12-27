@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
@@ -9,12 +7,13 @@ import 'package:exam_app/features/auth/presentation/views/forget_password_view.d
 import 'package:exam_app/features/auth/presentation/views/reset_password_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:exam_app/features/auth/presentation/views/sign_up_view.dart';
+import 'package:exam_app/features/exams/presentation/views/exam_score.dart';
 import 'package:exam_app/features/exams/presentation/views/exam_view.dart';
 import 'package:exam_app/features/home/profile/presentation/views/profile_view.dart';
-import 'package:exam_app/features/home/result/presentation/views/result_view.dart';
 import 'package:exam_app/features/home/subjects/presentation/views/exam_details_view.dart';
 import 'package:exam_app/features/home/subjects/presentation/views/exams_view.dart';
 import 'package:exam_app/features/home/subjects/presentation/views/navigation_bar_view.dart';
+import 'package:exam_app/features/result/presentation/views/result_view.dart';
 import 'package:go_router/go_router.dart';
 
 final GoRouter goRouter = GoRouter(
@@ -120,5 +119,18 @@ final GoRouter goRouter = GoRouter(
       },
     ),
     //score exam
+    GoRoute(
+      path: AppRoutes.scoreView,
+      name: AppRoutes.scoreView,
+      builder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>;    
+
+        return ExamScore(
+          correct: extra[AppStrings.correct] as int,    
+          wrong: extra[AppStrings.wrong] as int,    
+          total: extra[AppStrings.total] as String,    
+        );
+      },
+    ),
   ],
 );

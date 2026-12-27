@@ -1,7 +1,7 @@
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/widgets/empty_data.dart';
 import 'package:exam_app/core/widgets/error_message.dart';
-import 'package:exam_app/features/exams/data/request_params_class/check_questions_request..dart';
+import 'package:exam_app/features/exams/data/request_params_class/check_questions_request.dart';
 import 'package:exam_app/features/exams/presentation/cubit/exam_event.dart';
 import 'package:exam_app/features/exams/presentation/cubit/exam_state.dart';
 import 'package:exam_app/features/exams/presentation/cubit/exam_view_model.dart';
@@ -130,9 +130,14 @@ class ExamQuestionsWidget extends StatelessWidget {
                         ? AppStrings.finish
                         : AppStrings.nextButtonText,
                     onPressed: () {
+                      final cubit = context.read<ExamViewModel>();
+
+                      if (cubit.state.checkQuestionsState.isLoading) {
+                        ExamShimmer();
+                        return;
+                      }
                       if (isLastQuestion) {
                         //time will send to api is cubit.elapsedSeconds
-                        final cubit = context.read<ExamViewModel>();
                         cubit.submitExam(cubit.elapsedSeconds);
                         // exam submission call check question
 

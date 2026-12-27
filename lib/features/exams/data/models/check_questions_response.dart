@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final checkQuestionsResponse = checkQuestionsResponseFromJson(jsonString);
-
 import 'package:exam_app/features/exams/domain/entities/check_questions_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';

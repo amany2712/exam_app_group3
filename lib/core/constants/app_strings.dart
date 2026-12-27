@@ -115,6 +115,18 @@ class AppStrings {
   static const String multiple = 'multiple';
   static const String finish = 'Finish';
 
+  static const String correct   = 'Correct   ';
+  static const String incorrect = 'Incorrect ';
+  static const String wrong = 'wrong';
+  static const String total = 'total';
+
+  static const String examScore = 'Exam Score';
+  static const String yourScore = 'Your Score';
+
+  static const String showResults = 'Show results';
+  static const String startAgain = 'Start again';
+
+
 
 
 

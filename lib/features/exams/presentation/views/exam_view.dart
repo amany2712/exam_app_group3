@@ -1,8 +1,10 @@
 import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/config/go_router/app_routes.dart';
 import 'package:exam_app/core/constants/app_strings.dart';
 import 'package:exam_app/core/widgets/empty_data.dart';
 import 'package:exam_app/core/widgets/error_message.dart';
+import 'package:exam_app/features/exams/domain/entities/check_questions_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/get_exam_by_id_entity.dart';
 import 'package:exam_app/features/exams/presentation/cubit/exam_event.dart';
 import 'package:exam_app/features/exams/presentation/cubit/exam_state.dart';
@@ -10,8 +12,11 @@ import 'package:exam_app/features/exams/presentation/cubit/exam_view_model.dart'
 import 'package:exam_app/features/exams/presentation/widgets/exam_questions_widget.dart';
 import 'package:exam_app/features/exams/presentation/widgets/exam_shimmer.dart';
 import 'package:exam_app/features/exams/presentation/widgets/exam_timer.dart';
+import 'package:exam_app/features/exams/presentation/widgets/time_out_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ExamView extends StatelessWidget {
   final String examId;
@@ -19,7 +24,6 @@ class ExamView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return BlocProvider<ExamViewModel>(
       create: (context) => getIt<ExamViewModel>()
         ..doEvent(GetExamByIdEvent(examId))
@@ -28,9 +32,39 @@ class ExamView extends StatelessWidget {
         body: SafeArea(
           child: Padding(
             padding: EdgeInsets.all(16),
-            child: BlocBuilder<ExamViewModel, ExamState>(
+            child: BlocConsumer<ExamViewModel, ExamState>(
+              listenWhen: (previous, current) =>
+                  previous.checkQuestionsState != current.checkQuestionsState,
+
+              listener: (context, state) {
+                final result = state.checkQuestionsState;
+
+                if (result.isLoading) {
+                  ExamShimmer();
+                  return;
+                }
+
+                if (result.errMsg != null) {
+                  ErrorMessage(message: result.errMsg!);
+                  return;
+                }
+
+                if (result.data != null) {
+                  final CheckQuestionsEntity score = result.data!;
+                  context.pushReplacementNamed(
+                    AppRoutes.scoreView,
+                    extra: {
+                      AppStrings.correct: score.correct,
+                      AppStrings.wrong: score.wrong,
+                      AppStrings.total: score.total,
+                    },
+                  );
+                }
+              },
+
               builder: (context, state) {
-                final BaseState<GetExamByIdEntity> examState = state.getExamByIdState;
+                final BaseState<GetExamByIdEntity> examState =
+                    state.getExamByIdState;
 
                 // Loading
                 if (examState.isLoading) {
@@ -75,28 +109,25 @@ class ExamView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          ExamTimer(duration: Duration(minutes: exam.duration),
+                          ExamTimer(
+                            duration: Duration(minutes: exam.duration),
                             //time for api
                             onTick: (seconds) {
                               context.read<ExamViewModel>().updateElapsedTime(seconds);
                             },
                             onFinished: () {
-                              context.read<ExamViewModel>().submitExam(
+                              final cubit = context.read<ExamViewModel>();
+
+                              cubit.submitExam(
                                 Duration(minutes: exam!.duration).inSeconds,
                               );
-                              // _showTimeOutDialog();
-
-                            },),
+                            },
+                          ),
                         ],
                       ),
                       const SizedBox(height: 15),
 
-                      Expanded(
-                        child: ExamQuestionsWidget(
-                          examId: examId,
-                        ),
-                      ),
-
+                      Expanded(child: ExamQuestionsWidget(examId: examId)),
                     ],
                   );
                 }
@@ -107,6 +138,5 @@ class ExamView extends StatelessWidget {
         ),
       ),
     );
-
   }
 }

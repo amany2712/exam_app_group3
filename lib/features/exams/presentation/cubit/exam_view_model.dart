@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:exam_app/config/base_response/base_response.dart';
-import 'package:exam_app/features/exams/data/request_params_class/check_questions_request..dart';
+import 'package:exam_app/features/exams/data/request_params_class/check_questions_request.dart';
 import 'package:exam_app/features/exams/domain/entities/check_questions_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/get_all_questions_on_exam_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/get_exam_by_id_entity.dart';
@@ -206,6 +206,11 @@ class ExamViewModel extends Cubit<ExamState> {
 
   // ================= SUBMIT EXAM =================
   void submitExam(int time) {
+    //to prevent the api called twice in the same time
+    if (state.checkQuestionsState.isLoading ||
+        state.checkQuestionsState.data != null) {
+      return;
+    }
     final List<QuestionAnswerRequest> answers =
     state.selectedAnswers.entries.map((entry) {
       return QuestionAnswerRequest(
@@ -218,7 +223,7 @@ class ExamViewModel extends Cubit<ExamState> {
       answers: answers,
       time: time,
     );
-print("=============== -------- ${request.answers.length}");
+    print('Request body: ${request.toJson()}');
     doEvent(CheckQuestionsEvent(request));
   }
 }
