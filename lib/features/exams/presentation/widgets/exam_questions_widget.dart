@@ -72,6 +72,8 @@ class ExamQuestionsWidget extends StatelessWidget {
         final isFirstQuestion = currentIndex == 0;
         final isLastQuestion = currentIndex == questions.length - 1;
 
+
+
         return Column(
           children: [
             //dynamic QuestionProgress
@@ -112,7 +114,7 @@ class ExamQuestionsWidget extends StatelessWidget {
                 Expanded(
                   child: ExamButton(
                     label: AppStrings.backButtonText,
-                    onPressed: () {
+                    onPressed: isFirstQuestion ? null :() {
                       if (!isFirstQuestion) {
                         context.read<ExamViewModel>().doEvent(
                           PreviousQuestionEvent(),
@@ -129,13 +131,9 @@ class ExamQuestionsWidget extends StatelessWidget {
                     label: isLastQuestion
                         ? AppStrings.finish
                         : AppStrings.nextButtonText,
-                    onPressed: () {
+                    onPressed: state.checkQuestionsState.isLoading ? null : () {
                       final cubit = context.read<ExamViewModel>();
 
-                      if (cubit.state.checkQuestionsState.isLoading) {
-                        ExamShimmer();
-                        return;
-                      }
                       if (isLastQuestion) {
                         //time will send to api is cubit.elapsedSeconds
                         cubit.submitExam(cubit.elapsedSeconds);

@@ -5,14 +5,8 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class GetAllQuestionsOnExamUseCase {
-  ExamRepo _repo;
+  final ExamRepo _repo;
   GetAllQuestionsOnExamUseCase({required this._repo});
-
-  int _currentQuestionNumber = 0;
-  int get currentQuestionNumberGetter => _currentQuestionNumber;
-  set currentQuestionNumberSetter (int num){
-    _currentQuestionNumber = num;
-  }
 
   Future<BaseResponse<GetAllQuestionsOnExamEntity>> getAllQuestionsOnExamCall(String examId) async{
     return _repo.getAllQuestionsOnExam(examId: examId);

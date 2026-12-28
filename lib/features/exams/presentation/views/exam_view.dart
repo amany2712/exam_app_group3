@@ -16,7 +16,6 @@ import 'package:exam_app/features/exams/presentation/widgets/time_out_dialog.dar
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 
 class ExamView extends StatelessWidget {
   final String examId;
@@ -38,17 +37,13 @@ class ExamView extends StatelessWidget {
 
               listener: (context, state) {
                 final result = state.checkQuestionsState;
-
-                if (result.isLoading) {
-                  ExamShimmer();
-                  return;
-                }
-
                 if (result.errMsg != null) {
-                  ErrorMessage(message: result.errMsg!);
-                  return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(result.errMsg!),
+                    ),
+                  );
                 }
-
                 if (result.data != null) {
                   final CheckQuestionsEntity score = result.data!;
                   context.pushReplacementNamed(
@@ -69,7 +64,6 @@ class ExamView extends StatelessWidget {
                 // Loading
                 if (examState.isLoading) {
                   return const Center(
-                    //CircularProgressIndicator(color: AppColors.primaryColor,),
                     child: ExamShimmer(),
                   );
                 }
@@ -82,7 +76,6 @@ class ExamView extends StatelessWidget {
                       context.read<ExamViewModel>().doEvent(
                         GetExamByIdEvent(examId),
                       );
-                      //Navigator.of(context).pop();
                     },
                   );
                 }
