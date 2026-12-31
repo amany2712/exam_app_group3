@@ -21,5 +21,8 @@ class AppColors {
    static const Color hintColor = Color(0xFFA6A6A6);
    static const Color lightBlueColor = Color(0xFFDFE7F7);
 
+   static const Color timeGreenColor = Color(0xFF11CE19);
+   static const Color whiteColor = Colors.white;
+
 
 }
